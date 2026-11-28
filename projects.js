@@ -76,22 +76,6 @@ window.PROJECTS_DATA = {
       tags: ["HTML", "CSS", "JavaScript", "SK/EN", "Tlač do PDF", "Open Source"]
     },
     {
-      name: "aivisible",
-      repo: "https://github.com/Apoliak7777/aivisible-web",
-      live: "https://apoliak7777.github.io/aivisible-web/",
-      img: "projekty-nahlady/aivisible.webp",
-      group: "web", year: 2026, lang: "HTML",
-      short: {
-        sk: "Šesťstránkový marketingový web pre službu AI viditeľnosti, bez frameworku a bez buildu.",
-        en: "A six-page marketing site for an AI visibility service, no framework and no build step."
-      },
-      desc: {
-        sk: "Kompletná statická prezentácia služby — domov, služby, cenník, o nás, kontakt a blog. Tmavý dizajn, jednotný layout naprieč stránkami a nulové závislosti, takže sa nasadí kamkoľvek jednoduchým skopírovaním súborov.",
-        en: "A complete static service presentation — home, services, pricing, about, contact and blog. A dark design, a consistent layout across pages and zero dependencies, so it deploys anywhere by simply copying the files."
-      },
-      tags: ["HTML", "CSS", "6 stránok", "Bez buildu"]
-    },
-    {
       name: "AI učenie",
       repo: "https://github.com/Apoliak7777/ai-ucenie",
       live: "https://aiucenie.online/",

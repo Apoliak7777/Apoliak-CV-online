@@ -42,7 +42,7 @@ window.CV_DATA = {
     experience:   { show: true, label: { sk: "Skúsenosti", en: "Experience" } },
     projects:     { show: true, label: { sk: "Projekty", en: "Projects" },
                     /* odkaz pod sekciou na podstránku so všetkými projektami */
-                    more: { url: "projekty.html", count: 9,
+                    more: { url: "projekty.html", count: 8,
                             label: { sk: "Pozrieť všetky projekty", en: "See all projects" } } },
     skills:       { show: true, label: { sk: "Schopnosti", en: "Skills" } },
     education:    { show: true, label: { sk: "Vzdelanie", en: "Education" } },
@@ -190,13 +190,6 @@ window.CV_DATA = {
       url: "https://ipinfo.apoliak.online/",
       img: "projekty-nahlady/ipinfo.webp",
       tags: ["Vanilla JS", "API", "Vlastná subdoména", "Live"]
-    },
-    {
-      title: { sk: "AIVisible — web služby AI viditeľnosti", en: "AIVisible — AI Visibility Service Website" },
-      desc: { sk: "Šesťstránkový marketingový web: domov, služby, cenník, o nás, kontakt a blog. Bez frameworku a bez buildu, nasadí sa kamkoľvek skopírovaním súborov.", en: "A six-page marketing site: home, services, pricing, about, contact and blog. No framework and no build step, it deploys anywhere by copying the files." },
-      url: "https://apoliak7777.github.io/aivisible-web/",
-      img: "projekty-nahlady/aivisible.webp",
-      tags: ["HTML", "CSS", "6 stránok", "Live"]
     },
     {
       title: { sk: "Toto portfólio (cvonline)", en: "This Portfolio (cvonline)" },
