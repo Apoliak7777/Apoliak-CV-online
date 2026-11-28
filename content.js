@@ -187,7 +187,7 @@ window.CV_DATA = {
     {
       title: { sk: "IP Infos — moja IP a údaje o adrese", en: "IP Infos — My IP and Address Details" },
       desc: { sk: "Ukáže tvoju verejnú IP hneď po otvorení a k tomu geolokáciu a poskytovateľa. Do poľa sa dá zadať aj cudzia IP alebo doména.", en: "It shows your public IP straight away, along with geolocation and provider. You can also type in someone else's IP or a domain." },
-      url: "https://ipinfo.apoliak.online/",
+      url: "https://ipinfo.apoliak.sk/",
       img: "projekty-nahlady/ipinfo.webp",
       tags: ["Vanilla JS", "API", "Vlastná subdoména", "Live"]
     },

@@ -110,7 +110,7 @@ window.PROJECTS_DATA = {
     {
       name: "IP info",
       repo: "https://github.com/Apoliak7777/apoliakipinfo",
-      live: "https://ipinfo.apoliak.online/",
+      live: "https://ipinfo.apoliak.sk/",
       img: "projekty-nahlady/ipinfo.webp",
       group: "web", year: 2026, lang: "HTML",
       short: {
