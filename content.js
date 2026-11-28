@@ -13,7 +13,7 @@ window.CV_DATA = {
     accent3: "#7cc5ff",   // treťia farba (jemná modrá — použitá pri certifikátoch)
     photo: "",            // vlož URL fotky; ak je prázdne, zobrazí sa monogram "AP"
     cvFile: "",           // odkaz na hotové PDF; ak je prázdne, tlačidlo "Stiahnuť CV (PDF)" vytlačí túto stránku
-    siteUrl: "https://cv.apoliak.online/",  // plná URL stránky — pre OG náhľad a SEO
+    siteUrl: "https://apoliak.sk/",  // plná URL stránky — pre OG náhľad a SEO
     ogImage: "og-image.png",      // náhľad pri zdieľaní odkazu (PNG — WhatsApp, Messenger ani LinkedIn nevedia SVG)
     location: { sk: "Nová Dedinka, Slovensko", en: "Nová Dedinka, Slovakia" },
     locality: "Nová Dedinka",     // obec pre JSON-LD (schema.org PostalAddress)
