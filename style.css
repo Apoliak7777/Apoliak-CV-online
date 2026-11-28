@@ -279,6 +279,7 @@ body.force .sec-head::after { transform: none !important; }
 
 /* čísla */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; }
+.stats.four { grid-template-columns: repeat(2, 1fr); }
 .stat {
   border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 9px 10px 8px;
   background: var(--surface-2); min-width: 0;

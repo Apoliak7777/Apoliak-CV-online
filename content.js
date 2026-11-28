@@ -20,14 +20,14 @@ window.CV_DATA = {
     birth: { sk: "25. 8. 2008", en: "25 Aug 2008" },
     birthISO: "2008-08-25",       // strojovo čitateľný dátum pre JSON-LD
     title: { sk: "Alex Poliak — Portfólio", en: "Alex Poliak — Portfolio" },
-    description: { sk: "Študent elektrotechniky so záujmom o programovanie, web development a umelú inteligenciu. Hľadám brigádu alebo junior pozíciu.", en: "Electrical engineering student interested in programming, web development and AI. Looking for an internship or junior position." }
+    description: { sk: "Študent elektrotechniky, ktorý popri škole podniká pod značkou Apoliak: weby na mieru pre malé firmy, AI školenia, programy na opakovanú prácu a osobný AI asistent Jarvis.", en: "Electrical engineering student running a business under the Apoliak brand alongside school: custom websites for small businesses, AI training, programs for repetitive work and Jarvis, a personal AI assistant." }
   },
 
   hero: {
     available: true,
-    status: { sk: "dostupný pre brigádu / junior pozíciu", en: "available for internship / junior role" },
-    role: { sk: "Študent elektrotechniky • Web & AI", en: "Electrical Engineering Student • Web & AI" },
-    bio: { sk: "Som komunikatívny a zodpovedný študent so záujmom o techniku, programovanie a umelú inteligenciu. Rád tvorím webové projekty a testujem nové AI modely. Hľadám brigádu, kde môžem získať praktické skúsenosti a prispieť tímu svojou spoľahlivosťou a pracovným prístupom.", en: "Communicative and responsible student interested in technology, programming and AI. I enjoy building web projects and testing new AI models. Looking for an internship where I can gain hands-on experience and contribute to a team with reliability and a solid work ethic." }
+    status: { sk: "podnikám a beriem nové zákazky", en: "running my own business, open to new projects" },
+    role: { sk: "Študent elektrotechniky • Web, AI & Odoo", en: "Electrical Engineering Student • Web, AI & Odoo" },
+    bio: { sk: "Študujem elektrotechniku a popri škole podnikám pod značkou Apoliak. Robím weby na mieru pre malé firmy, učím firmy pracovať s AI, píšem programy na prácu, ktorú ľudia robia stále dookola, a vyvíjam osobného AI asistenta Jarvis. Vo firme 4B2B advisory mám na starosti administratívu, Odoo a IT. Rád tvorím webové projekty a testujem nové AI modely.", en: "I study electrical engineering and run my own business under the Apoliak brand alongside school. I build custom websites for small businesses, teach companies to work with AI, write programs for the work people keep repeating and develop Jarvis, a personal AI assistant. At 4B2B advisory I look after administration, Odoo and IT. I enjoy building web projects and testing new AI models." }
   },
 
   links: [
@@ -37,11 +37,12 @@ window.CV_DATA = {
   ],
 
   sections: {
-    order: ["experience", "projects", "skills", "education", "certificates", "interests"],
+    order: ["businesses", "experience", "projects", "skills", "education", "certificates", "interests"],
+    businesses:   { show: true, label: { sk: "Moje biznisy", en: "My businesses" } },
     experience:   { show: true, label: { sk: "Skúsenosti", en: "Experience" } },
     projects:     { show: true, label: { sk: "Projekty", en: "Projects" },
                     /* odkaz pod sekciou na podstránku so všetkými projektami */
-                    more: { url: "projekty.html", count: 21,
+                    more: { url: "projekty.html", count: 9,
                             label: { sk: "Pozrieť všetky projekty", en: "See all projects" } } },
     skills:       { show: true, label: { sk: "Schopnosti", en: "Skills" } },
     education:    { show: true, label: { sk: "Vzdelanie", en: "Education" } },
@@ -50,6 +51,13 @@ window.CV_DATA = {
   },
 
   experience: [
+    {
+      current: true,
+      when: { sk: "2026 — teraz", en: "2026 — present" },
+      title: { sk: "Vlastné podnikanie", en: "Own business" },
+      company: { sk: "Apoliak — weby, AI a online služby pre firmy", en: "Apoliak — websites, AI and online services for businesses" },
+      desc: { sk: "Pod vlastnou značkou prevádzkujem desať online služieb: od webov na mieru pre malé firmy cez AI školenia a e-faktúry až po osobného AI asistenta Jarvis. Služby navrhujem, staviam a prevádzkujem sám.", en: "Under my own brand I run ten online services: from custom websites for small businesses through AI training and e-invoicing to Jarvis, a personal AI assistant. I design, build and run them myself." }
+    },
     {
       current: true,
       when: { sk: "2026 — teraz", en: "2026 — present" },
@@ -83,6 +91,83 @@ window.CV_DATA = {
     }
   ],
 
+  /* Moje biznisy — vlastné služby pod značkou Apoliak, všetky bežia naživo.
+     Vykresľujú sa rovnako ako projekty (img = náhľad webu v projekty-nahlady/). */
+  businesses: [
+    {
+      featured: true,
+      title: { sk: "apoliak.online — weby na mieru", en: "apoliak.online — Custom Websites" },
+      desc: { sk: "Moja hlavná služba: weby pre reštaurácie, salóny, autoservisy, ambulancie a remeselníkov. Na webe je 44 živých ukážok na preklikanie a celý je v 7 jazykoch.", en: "My main service: websites for restaurants, salons, car services, clinics and tradespeople. The site has 44 live demos to click through and runs in 7 languages." },
+      url: "https://apoliak.online/",
+      img: "projekty-nahlady/apoliak-online.webp",
+      tags: ["Weby", "44 ukážok", "7 jazykov", "Vlastná doména"]
+    },
+    {
+      featured: true,
+      title: { sk: "Jarvis — osobný AI asistent", en: "Jarvis — Personal AI Assistant" },
+      desc: { sk: "Môj vlastný program: ChatGPT, Claude a Gemini v jednom okne, pošta s návrhmi odpovedí, klienti, úlohy, hlas a vyše 70 appiek. Predáva sa ako predplatné.", en: "My own program: ChatGPT, Claude and Gemini in one window, email with suggested replies, clients, tasks, voice and over 70 apps. Sold as a subscription." },
+      url: "https://jarvis.apoliak.online/",
+      img: "projekty-nahlady/jarvis.webp",
+      tags: ["Windows", "AI", "70+ appiek", "Predplatné"]
+    },
+    {
+      title: { sk: "AI Učenie — školenia práce s AI", en: "AI Učenie — AI Training" },
+      desc: { sk: "Online školenie pre malé firmy a živnostníkov: ako pracovať s ChatGPT a Claude na vlastných mailoch, ponukách a tabuľkách, jeden na jedného.", en: "Online training for small businesses and sole traders: working with ChatGPT and Claude on their own emails, quotes and spreadsheets, one to one." },
+      url: "https://aiucenie.online/",
+      img: "projekty-nahlady/ai-ucenie.webp",
+      tags: ["AI", "Školenia", "Online"]
+    },
+    {
+      title: { sk: "Rutino — programy na opakovanú prácu", en: "Rutino — Programs for Repetitive Work" },
+      desc: { sk: "Napíšem firme program na prácu, ktorú robí stále dookola: cenové ponuky, faktúry z PDF či zákazky v Exceli. Program aj zdrojový kód potom patria firme.", en: "I write a company a program for the work it keeps repeating: quotes, invoices from PDF or orders in Excel. The program and its source code then belong to the company." },
+      url: "https://rutino.online/",
+      img: "projekty-nahlady/rutino.webp",
+      tags: ["Automatizácie", "Na mieru"]
+    },
+    {
+      title: { sk: "Revízor — e-faktúry od roku 2027", en: "Revízor — E-invoices from 2027" },
+      desc: { sk: "Od 1. 1. 2027 budú firmám chodiť faktúry ako XML. Revízor z nich spraví normálnu faktúru a skontroluje ich podľa 1 144 pravidiel, bez internetu.", en: "From 1 January 2027 companies will receive invoices as XML. Revízor turns them into a normal invoice and checks them against 1,144 rules, offline." },
+      url: "https://efaktury.apoliak.sk/",
+      img: "projekty-nahlady/efaktury.webp",
+      tags: ["E-faktúry", "Peppol", "Offline"]
+    },
+    {
+      title: { sk: "Okejo — STK pre e-shopy", en: "Okejo — E-shop Check-up" },
+      desc: { sk: "Prejdem e-shop ako zákazník, skontrolujem nákup, rýchlosť a povinnosti zo zákona o ochrane spotrebiteľa a doplním funkciu na odstúpenie od zmluvy.", en: "I go through an e-shop as a customer, check the checkout, speed and consumer-protection duties, and add the withdraw-from-contract function." },
+      url: "https://okejo.online/",
+      img: "projekty-nahlady/okejo.webp",
+      tags: ["E-shopy", "Kontrola"]
+    },
+    {
+      title: { sk: "ťukni — NFC tabuľky na Google recenzie", en: "ťukni — NFC Cards for Google Reviews" },
+      desc: { sk: "Tabuľka na pult: zákazník k nej priloží mobil a hneď sa mu otvorí hodnotenie firmy na Googli. Tabuľku prepojím s profilom firmy a osobne namontujem.", en: "A card for the counter: a customer taps it with their phone and the company's Google review page opens straight away. I link it to the company profile and mount it in person." },
+      url: "https://tukni.online/",
+      img: "projekty-nahlady/tukni.webp",
+      tags: ["NFC", "Google recenzie"]
+    },
+    {
+      title: { sk: "Apoliak Mapy — profily na Google Mapách", en: "Apoliak Mapy — Google Maps Profiles" },
+      desc: { sk: "Nastavím a udržiavam profil podniku na Google Mapách: otváracie hodiny, fotky, príspevky a odpovede na recenzie.", en: "I set up and look after a business profile on Google Maps: opening hours, photos, posts and replies to reviews." },
+      url: "https://mapy.apoliak.sk/",
+      img: "projekty-nahlady/mapy.webp",
+      tags: ["Google Mapy", "Lokálne firmy"]
+    },
+    {
+      title: { sk: "Apoliak 3D — 3D tlač na zákazku", en: "Apoliak 3D — 3D Printing to Order" },
+      desc: { sk: "Náhradné diely, držiaky, kryty a prototypy pre firmy z materiálov PLA a PETG, do veľkosti 30 × 30 × 30 cm.", en: "Spare parts, holders, covers and prototypes for businesses in PLA and PETG, up to 30 × 30 × 30 cm." },
+      url: "https://3d.apoliak.sk/",
+      img: "projekty-nahlady/3d-tlac.webp",
+      tags: ["3D tlač", "PLA", "PETG"]
+    },
+    {
+      title: { sk: "Chyby na skúšku — tréning na príjem objednávok", en: "Chyby na skúšku — Order-desk Training" },
+      desc: { sk: "Krátky tréning v prehliadači, na ktorom sa nový človek na príjme objednávok naučí chyby, ktoré sa vo firme opakujú, skôr než ich spraví u zákazníka.", en: "A short in-browser training where a new order-desk employee learns the mistakes a company keeps repeating before making them with a real customer." },
+      url: "https://chybynaskusku.online/",
+      img: "projekty-nahlady/chyby-na-skusku.webp",
+      tags: ["Tréning", "Veľkoobchod"]
+    }
+  ],
+
   projects: [
     {
       featured: true,
@@ -93,45 +178,25 @@ window.CV_DATA = {
       tags: ["HTML", "CSS", "Responsive", "Client Project", "Live"]
     },
     {
-      title: { sk: "Toto portfólio (cvonline)", en: "This Portfolio (cvonline)" },
-      desc: { sk: "Statické dvojjazyčné CV/portfólio bez frameworku — obsah v jednom súbore, svetlý aj tmavý režim, SEO, tlač do PDF a pripravené na bezplatný hosting.", en: "Static bilingual CV/portfolio without a framework — content in a single file, light and dark mode, SEO, print-to-PDF and ready for free hosting." },
-      url: "https://github.com/Apoliak7777/Apoliak-CV-online",
-      img: "projekty-nahlady/cv-online.webp",
-      tags: ["HTML", "CSS", "JavaScript", "Open Source"]
+      title: { sk: "Vianočný odpočet", en: "Christmas Countdown" },
+      desc: { sk: "Odpočet do Vianoc v štýle tlačenej pohľadnice: nočná dedinka pod Tatrami so snežením, adventný kalendár, veniec, Tichá noc a pozdrav, ktorý sa dá poslať odkazom.", en: "A Christmas countdown styled as a printed postcard: a night village below the Tatras with snowfall, an advent calendar, a wreath, Silent Night and a greeting you can send as a link." },
+      url: "https://apoliak7777.github.io/Christmas-timer/",
+      img: "projekty-nahlady/christmas-timer.webp",
+      tags: ["HTML", "CSS", "JavaScript", "Animácie", "Live"]
     },
     {
-      featured: true,
-      title: { sk: "apoliak.online — môj freelance web", en: "apoliak.online — My Freelance Site" },
-      desc: { sk: "Web mojej služby tvorby stránok pre malé podniky, aj s galériou dvadsiatich preklikateľných ukážkových webov. Čisté HTML, CSS a vanilla JavaScript na vlastnej doméne.", en: "The site for my web-building service for small businesses, including a gallery of twenty clickable demo sites. Plain HTML, CSS and vanilla JavaScript on my own domain." },
-      url: "https://apoliak.online/",
-      img: "projekty-nahlady/apoliak-online.webp",
-      tags: ["HTML", "CSS", "JavaScript", "20 ukážok", "Vlastná doména"]
+      title: { sk: "IP Infos — moja IP a údaje o adrese", en: "IP Infos — My IP and Address Details" },
+      desc: { sk: "Ukáže tvoju verejnú IP hneď po otvorení a k tomu geolokáciu a poskytovateľa. Do poľa sa dá zadať aj cudzia IP alebo doména.", en: "It shows your public IP straight away, along with geolocation and provider. You can also type in someone else's IP or a domain." },
+      url: "https://ipinfo.apoliak.online/",
+      img: "projekty-nahlady/ipinfo.webp",
+      tags: ["Vanilla JS", "API", "Vlastná subdoména", "Live"]
     },
     {
-      title: { sk: "Gloworm — multiplayer hra v prehliadači", en: "Gloworm — Browser Multiplayer Game" },
-      desc: { sk: "Neónová 3D aréna pre viacerých hráčov naraz, priamo v prehliadači. Three.js cez React Three Fiber, synchronizácia hráčov cez Socket.IO, celé v TypeScripte.", en: "A neon 3D arena for several players at once, right in the browser. Three.js via React Three Fiber, player sync over Socket.IO, all in TypeScript." },
-      url: "https://github.com/Apoliak7777/gloworm",
-      tags: ["TypeScript", "Three.js", "Socket.IO", "WebGL", "Multiplayer"]
-    },
-    {
-      title: { sk: "ConsoleDex — databáza herných konzol", en: "ConsoleDex — Game Console Database" },
-      desc: { sk: "Katalóg všetkých herných konzol, čo kedy vyšli — 70 konzol od 24 výrobcov od roku 1972. Filtrovanie, porovnávanie a dvojjazyčné rozhranie bez servera.", en: "A catalogue of every game console ever made — 70 consoles from 24 makers since 1972. Filtering, comparison and a bilingual interface with no server." },
-      url: "https://apoliak7777.github.io/ConsoleDex/",
-      img: "projekty-nahlady/consoledex.webp",
-      tags: ["JavaScript", "Dvojjazyčné", "70 konzol", "Live"]
-    },
-    {
-      title: { sk: "Odrátané hodiny — evidencia šichiet", en: "Odrátané hodiny — Shift Tracker" },
-      desc: { sk: "Appka na zapisovanie odpracovaných šichiet a kontrolu výplaty. Dopočíta príplatky, pozná sviatky, rozumie rýchlemu zápisu textom a funguje úplne offline.", en: "An app for logging worked shifts and checking your payslip. It calculates weekend rates, knows public holidays, understands quick text entry and works fully offline." },
-      url: "https://apoliak7777.github.io/odratane-hodiny/",
-      img: "projekty-nahlady/odratane-hodiny.webp",
-      tags: ["Vanilla JS", "Offline-first", "PWA", "Live"]
-    },
-    {
-      title: { sk: "ApoliakOS & FileFlow — nástroje pre Windows", en: "ApoliakOS & FileFlow — Windows Tools" },
-      desc: { sk: "Dva desktopové nástroje: ApoliakOS je optimalizátor Windows 11 v PowerShelli (súkromie, výkon, branding), FileFlow je Python triedič súborov so sledovaním priečinkov, distribuovaný ako .exe.", en: "Two desktop tools: ApoliakOS is a Windows 11 optimizer in PowerShell (privacy, performance, branding), FileFlow is a Python file organizer with live folder watching, shipped as an .exe." },
-      url: "https://github.com/Apoliak7777/FileFlow",
-      tags: ["Python", "PowerShell", "CustomTkinter", "Windows"]
+      title: { sk: "AIVisible — web služby AI viditeľnosti", en: "AIVisible — AI Visibility Service Website" },
+      desc: { sk: "Šesťstránkový marketingový web: domov, služby, cenník, o nás, kontakt a blog. Bez frameworku a bez buildu, nasadí sa kamkoľvek skopírovaním súborov.", en: "A six-page marketing site: home, services, pricing, about, contact and blog. No framework and no build step, it deploys anywhere by copying the files." },
+      url: "https://apoliak7777.github.io/aivisible-web/",
+      img: "projekty-nahlady/aivisible.webp",
+      tags: ["HTML", "CSS", "6 stránok", "Live"]
     },
     {
       title: { sk: "Toto portfólio (cvonline)", en: "This Portfolio (cvonline)" },
@@ -139,20 +204,15 @@ window.CV_DATA = {
       url: "https://github.com/Apoliak7777/Apoliak-CV-online",
       img: "projekty-nahlady/cv-online.webp",
       tags: ["HTML", "CSS", "JavaScript", "Open Source"]
-    },
-    {
-      title: { sk: "AI Prompt Engineering & vlastní AI asistenti", en: "AI Prompt Engineering & Custom AI Assistants" },
-      desc: { sk: "Intenzívne testovanie a tvorba efektívnych promptov pre ChatGPT a Claude. Vlastní AI asistenti, workflow automatizácia a 20+ certifikátov z oblasti AI.", en: "Intensive testing and creation of effective prompts for ChatGPT and Claude. Custom AI assistants, workflow automation and 20+ AI certificates." },
-      url: "https://github.com/Apoliak7777/AI-Promt-Manager",
-      tags: ["AI", "Prompt Engineering", "Claude", "GPTs", "MCP"]
     }
   ],
 
   skills: [
-    { name: { sk: "Web Development", en: "Web Development" }, detail: { sk: "HTML5, CSS3, responzívny dizajn, základný JavaScript", en: "HTML5, CSS3, responsive design, basic JavaScript" } },
-    { name: { sk: "Programovanie", en: "Programming" }, detail: { sk: "Základy programovania a algoritmického myslenia (kurz IT Step Academy)", en: "Programming fundamentals and algorithmic thinking (IT Step Academy course)" } },
-    { name: { sk: "Umelá inteligencia", en: "Artificial Intelligence" }, detail: { sk: "Prompt Engineering, tvorba Custom GPTs a Claude projektov, AI workflow", en: "Prompt Engineering, Custom GPTs, Claude projects, AI workflows" } },
-    { name: { sk: "Technické nástroje", en: "Technical Tools" }, detail: { sk: "Linux OS, Microsoft Office (Word, Excel, PowerPoint)", en: "Linux OS, Microsoft Office suite (Word, Excel, PowerPoint)" } },
+    { name: { sk: "Web Development", en: "Web Development" }, detail: { sk: "HTML5, CSS3, JavaScript, responzívny dizajn, weby na vlastných doménach", en: "HTML5, CSS3, JavaScript, responsive design, sites on my own domains" } },
+    { name: { sk: "Programovanie", en: "Programming" }, detail: { sk: "JavaScript a Python (certifikáty Cisco), základy z kurzu IT Step Academy", en: "JavaScript and Python (Cisco certificates), fundamentals from the IT Step Academy course" } },
+    { name: { sk: "Umelá inteligencia", en: "Artificial Intelligence" }, detail: { sk: "ChatGPT a Claude v praxi, prompt engineering, AI asistenti a automatizácie, 20 certifikátov od Anthropicu", en: "ChatGPT and Claude in practice, prompt engineering, AI assistants and automation, 20 certificates from Anthropic" } },
+    { name: { sk: "Odoo ERP", en: "Odoo ERP" }, detail: { sk: "Nastavenie aplikácií, demo inštancie pre klientov, import dát a PDF šablóny", en: "App configuration, demo instances for clients, data import and PDF templates" } },
+    { name: { sk: "Technické nástroje", en: "Technical Tools" }, detail: { sk: "Git a GitHub, Linux, Microsoft Office (Word, Excel, PowerPoint)", en: "Git and GitHub, Linux, Microsoft Office suite (Word, Excel, PowerPoint)" } },
     { name: { sk: "Jazyky", en: "Languages" }, detail: { sk: "Slovenčina (C2 – rodný), Angličtina (B1 – mierne pokročilý)", en: "Slovak (C2 – native), English (B1 – intermediate)" } }
   ],
 

@@ -434,11 +434,13 @@
       var projMore = ((D.sections || {}).projects || {}).more || {};
       var proj = projMore.count || (D.projects || []).length;
       var certs = (D.certificates || []).length;
+      var biz = (D.businesses || []).length;
+      if (biz)  cells.push({ n: biz, label: lang === 'sk' ? 'Vlastné biznisy' : 'Own businesses' });
       if (exp)  cells.push({ n: exp, label: lang === 'sk' ? 'Pracovné skúsenosti' : 'Work experiences' });
       if (certs) cells.push({ n: certs, plus: true, label: lang === 'sk' ? 'Certifikátov' : 'Certificates' });
       if (proj) cells.push({ n: proj, label: lang === 'sk' ? 'Projekty' : 'Projects' });
       if (cells.length < 2) return '';
-      var s = '<div class="stats rise d5">';
+      var s = '<div class="stats rise d5' + (cells.length === 4 ? ' four' : '') + '">';
       cells.forEach(function (c) {
         s += '<div class="stat"><div class="stat-num" data-target="' + c.n + '"><span class="stat-val">0</span>' + (c.plus ? '<span class="plus">+</span>' : '') + '</div>'
            + '<div class="stat-label">' + esc(c.label) + '</div></div>';
@@ -461,7 +463,7 @@
         });
         return s + '</div>';
       }
-      if (key === 'projects') {
+      if (key === 'projects' || key === 'businesses') {
         var s = '<div class="grid">';
         items.forEach(function (p) {
           var url = safeUrl(p.url);
