@@ -3,27 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfólio</title>
-  <meta name="description" content="">
-  <meta name="theme-color" content="#0a0b0d">
+  <!-- Titulok, popis, náhľad pri zdieľaní a JSON-LD nižšie sú vypísané natvrdo po slovensky,
+       aby ich videli aj roboty bez JavaScriptu (Google, AI vyhľadávače, WhatsApp, LinkedIn).
+       Prepisuje ich _nastroje/predrender.js z content.js – po zmene obsahu ho spusti znova. -->
+  <!--HEAD:START-->
+  <title>Alex Poliak — weby, AI a programy pre malé firmy</title>
+  <meta name="description" content="Študent elektrotechniky, ktorý popri škole podniká pod značkou Apoliak: weby na mieru pre malé firmy, AI školenia, programy na opakovanú prácu a osobný AI asistent Jarvis.">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="">
-  <meta property="og:description" content="">
-  <meta property="og:image" content="" id="og-image">
+  <meta property="og:title" content="Alex Poliak — weby, AI a programy pre malé firmy">
+  <meta property="og:description" content="Študent elektrotechniky, ktorý popri škole podniká pod značkou Apoliak: weby na mieru pre malé firmy, AI školenia, programy na opakovanú prácu a osobný AI asistent Jarvis.">
+  <meta property="og:image" content="https://apoliak.sk/og-image.png" id="og-image">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:url" content="" id="og-url">
+  <meta property="og:url" content="https://apoliak.sk/" id="og-url">
   <meta property="og:locale" content="sk_SK">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="" id="tw-image">
-  <link rel="canonical" href="" id="canonical">
+  <meta name="twitter:image" content="https://apoliak.sk/og-image.png" id="tw-image">
+  <link rel="canonical" href="https://apoliak.sk/" id="canonical">
+  <script type="application/ld+json" id="ld-person">{"@context":"https://schema.org","@type":"Person","name":"Alex Poliak","jobTitle":"Študent elektrotechniky • Web, AI & Odoo","description":"Študent elektrotechniky, ktorý popri škole podniká pod značkou Apoliak: weby na mieru pre malé firmy, AI školenia, programy na opakovanú prácu a osobný AI asistent Jarvis.","email":"alexpoliak21@gmail.com","url":"https://apoliak.sk/","image":"https://apoliak.sk/og-image.png","birthDate":"2008-08-25","telephone":"+421918223478","address":{"@type":"PostalAddress","addressLocality":"Nová Dedinka","addressCountry":"SK"},"knowsAbout":["Web Development","Programovanie","Umelá inteligencia","Odoo ERP","Technické nástroje","Jazyky"],"sameAs":["https://github.com/Apoliak7777"]}</script>
+  <!--HEAD:END-->
+  <meta name="theme-color" content="#121412">
 
   <!-- favicon: monogram sa dosadí z content.js za behu -->
-  <link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b0d'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='700' fill='%23d6ff4b' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
-
-  <!-- fonty načítavame NEblokujúco (media="print" → po načítaní sa prepne na all):
-       stránka sa vykreslí okamžite so systémovým fontom aj bez internetu / pri pomalej sieti -->
+  <link id="favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121412'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='30' font-weight='700' fill='%23d6ff4b' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/plex-sans-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- svetlý / tmavý režim ešte pred prvým vykreslením (uložená voľba, inak podľa systému) -->
   <script>
@@ -34,6 +39,7 @@
         if (th !== 'light' && th !== 'dark') th = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       } catch (e) { th = 'light'; }
       document.documentElement.setAttribute('data-theme', th);
+      document.documentElement.classList.add('js');   // nábehy sa skrývajú len so zapnutým JavaScriptom
       // prechod medzi stránkami (View Transition) prehliadač niekedy preskočí — nie je to chyba, len ticho
       function quiet(e) { var v = e.viewTransition; if (v) { v.ready.catch(function () {}); v.finished.catch(function () {}); } }
       window.addEventListener('pageswap', quiet);
@@ -42,7 +48,7 @@
   </script>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#app">Preskočiť na obsah / Skip to content</a>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -65,21 +71,27 @@
 
   <button type="button" class="fab-top" id="fab-top" aria-label="Späť hore / Back to top" title="Späť hore / Back to top">&#8593;</button>
 
-  <div class="topbar">
-    <button type="button" class="theme-btn" id="btn-theme" onclick="toggleTheme()" aria-label="Svetlý / tmavý režim" title="Svetlý / tmavý režim">
-      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
-    </button>
-    <div class="lang" role="group" aria-label="Jazyk / Language">
-      <button id="btn-sk" class="active" onclick="setLang('sk')">SK</button>
-      <button id="btn-en" onclick="setLang('en')">EN</button>
+  <header class="site-head">
+    <div class="head-in">
+      <a class="brand" href="#top"><span class="monogram" id="brand-mono" aria-hidden="true">AP</span><span class="brand-name" id="brand-name">Alex Poliak</span></a>
+      <nav class="nav" id="nav" aria-label="Sekcie"><a href="#section-businesses" data-section="section-businesses">Projekty</a><a href="#section-experience" data-section="section-experience">Cesta</a><a href="#section-skills" data-section="section-skills">Schopnosti</a><a href="#section-certificates" data-section="section-certificates">Certifikáty</a><a href="#kontakt" data-section="kontakt">Kontakt</a></nav>
+      <div class="head-tools">
+        <button type="button" class="theme-btn" id="btn-theme" onclick="toggleTheme()" aria-label="Svetlý / tmavý režim" title="Svetlý / tmavý režim">
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        </button>
+        <div class="lang" role="group" aria-label="Jazyk / Language">
+          <button id="btn-sk" class="active" onclick="setLang('sk')">SK</button>
+          <button id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <main class="wrap" id="app">
-    <!-- obsah sa vygeneruje z content.js; toto je viditeľný stav pred/bez JS -->
-    <noscript><div style="padding:80px 0;color:#f4f5f7;font:16px/1.6 sans-serif">Táto stránka potrebuje zapnutý JavaScript. / This page requires JavaScript.</div></noscript>
-    <div id="boot" style="padding:80px 0;color:#a7abb5;font:16px/1.6 sans-serif">Načítavam CV… / Loading…</div>
+  <main id="app">
+    <!-- Obsah kreslí skript nižšie z content.js. Medzi značkami je jeho slovenská podoba
+         vypísaná natvrdo (pre roboty a prvé vykreslenie) – prepisuje ju _nastroje/predrender.js. -->
+    <!--APP:START--><div class="print-id wrap"><div class="p-name">Alex Poliak</div><div class="p-role">Študent elektrotechniky • Web, AI &amp; Odoo · Nová Dedinka, Slovensko · nar. 25. 8. 2008</div><div class="p-contacts"><span>alexpoliak21@gmail.com</span><span>+421 918 223 478</span><span>github.com/Apoliak7777</span><span>apoliak.sk</span></div></div><header class="hero"><div class="hero-in wrap"><div class="hero-text"><div class="status"><span class="dot on"></span><span>podnikám a beriem nové zákazky</span></div><h1 class="headline">Som Alex. Robím <mark>weby, AI a programy</mark> pre malé firmy.</h1><p class="hero-sub">Študujem elektrotechniku a popri škole podnikám pod značkou Apoliak.</p><div class="hero-cta"><a class="btn btn-main" href="#kontakt">Napíšte mi <span class="arr" aria-hidden="true">&#8594;</span></a><a class="btn btn-ghost" href="#section-businesses">Pozrieť projekty</a><button type="button" class="btn-link print-cv">Stiahnuť CV (PDF) <span aria-hidden="true">&#8595;</span></button></div><div class="hero-facts"><span>Študent elektrotechniky • Web, AI &amp; Odoo</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nová Dedinka, Slovensko</span><span>nar. 25. 8. 2008</span></div></div><div class="hero-art" aria-hidden="true"><span class="win w3"><span class="shot-bar"><i></i><i></i><i></i></span><img src="projekty-nahlady/ai-ucenie.webp" alt="" width="960" height="600" decoding="async"></span><span class="win w2"><span class="shot-bar"><i></i><i></i><i></i></span><img src="projekty-nahlady/jarvis.webp" alt="" width="960" height="600" decoding="async"></span><span class="win w1"><span class="shot-bar"><i></i><i></i><i></i></span><img src="projekty-nahlady/apoliak-online.webp" alt="" width="960" height="600" decoding="async"></span></div></div><div class="wrap"><div class="stats"><a class="stat" href="#section-businesses"><span class="stat-num" data-target="11"><span class="stat-val">11</span></span><span class="stat-label">vlastných služieb</span></a><a class="stat" href="#section-projects"><span class="stat-num" data-target="7"><span class="stat-val">7</span></span><span class="stat-label">vlastných projektov</span></a><a class="stat" href="#section-certificates"><span class="stat-num" data-target="31"><span class="stat-val">31</span><span class="plus">+</span></span><span class="stat-label">certifikátov</span></a><a class="stat" href="#section-experience"><span class="stat-num" data-target="6"><span class="stat-val">6</span></span><span class="stat-label">pracovných skúseností</span></a></div></div></header><div class="wrap"><section class="about" id="o-mne"><div class="kicker">O mne</div><p class="bio-rest">Robím weby na mieru pre malé firmy, učím firmy pracovať s AI, píšem programy na prácu, ktorú ľudia robia stále dookola, a vyvíjam osobného AI asistenta Jarvis. Vo firme 4B2B advisory mám na starosti administratívu, Odoo a IT. Rád tvorím webové projekty a testujem nové AI modely.</p></section><section class="sec reveal" id="section-businesses"><div class="sec-head"><h2 class="sec-title">Biznisy a projekty</h2><span class="sec-count">11 služieb · 7 projektov</span></div><p class="sec-lead">Všetko, čo som postavil a prevádzkujem pod značkou Apoliak. Každý riadok vedie na živý web.</p><div class="sec-body"><div class="grid"><a class="project featured has-shot" href="https://apoliak.online/" target="_blank" rel="noopener"><span class="project-shot" aria-hidden="true"><span class="shot-bar"><i></i><i></i><i></i></span><span class="shot-img"><img src="projekty-nahlady/apoliak-online.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span></span><span class="project-body"><span class="project-head"><span class="project-title">apoliak.online<span class="project-kind">weby a e-shopy na mieru</span></span><span class="project-head-right"><span class="project-badge">Hlavný</span><span class="project-arrow" aria-hidden="true">&#8599;</span></span></span><span class="project-desc">Moja hlavná služba: weby a e-shopy pre reštaurácie, salóny, autoservisy, ambulancie a remeselníkov. Na webe je 63 živých ukážok na preklikanie a celý je v 9 jazykoch.</span><span class="project-tags"><span>Weby a e-shopy</span><span>63 ukážok</span><span>9 jazykov</span><span>Vlastná doména</span></span></span></a><a class="project featured has-shot" href="https://jarvis.apoliak.sk/" target="_blank" rel="noopener"><span class="project-shot" aria-hidden="true"><span class="shot-bar"><i></i><i></i><i></i></span><span class="shot-img"><img src="projekty-nahlady/jarvis.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span></span><span class="project-body"><span class="project-head"><span class="project-title">Jarvis<span class="project-kind">osobný AI asistent</span></span><span class="project-head-right"><span class="project-badge">Hlavný</span><span class="project-arrow" aria-hidden="true">&#8599;</span></span></span><span class="project-desc">Môj vlastný program: ChatGPT, Claude a Gemini v jednom okne, pošta s návrhmi odpovedí, klienti, úlohy, hlas a vyše 70 appiek. Predáva sa ako predplatné.</span><span class="project-tags"><span>Windows</span><span>AI</span><span>70+ appiek</span><span>Predplatné</span></span></span></a></div><div class="sub-head"><h3 class="sub-title">Ďalšie služby</h3><span class="n">9</span></div><div class="groups"><div class="group"><h3 class="group-title"><span>Weby a viditeľnosť</span><span class="n">3</span></h3><a class="row" href="https://okejo.online/" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/okejo.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">Okejo</span><span class="row-kind">STK pre e-shopy</span><span class="row-desc">Prejdem e-shop ako zákazník, skontrolujem nákup, rýchlosť a povinnosti zo zákona o ochrane spotrebiteľa a doplním funkciu na odstúpenie od zmluvy.</span><span class="row-tags">E-shopy · Kontrola</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a><a class="row" href="https://tukni.online/" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/tukni.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">ťukni</span><span class="row-kind">NFC tabuľky na Google recenzie</span><span class="row-desc">Tabuľka na pult: zákazník k nej priloží mobil a hneď sa mu otvorí hodnotenie firmy na Googli. Tabuľku prepojím s profilom firmy a osobne namontujem.</span><span class="row-tags">NFC · Google recenzie</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a><a class="row" href="https://mapy.apoliak.sk/" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/mapy.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">Apoliak Mapy</span><span class="row-kind">profily na Google Mapách</span><span class="row-desc">Nastavím a udržiavam profil podniku na Google Mapách: otváracie hodiny, fotky, príspevky a odpovede na recenzie.</span><span class="row-tags">Google Mapy · Lokálne firmy</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a></div><div class="group"><h3 class="group-title"><span>AI pre firmy</span><span class="n">2</span></h3><a class="row" href="https://aiucenie.online/" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/ai-ucenie.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">AI Učenie</span><span class="row-kind">školenia práce s AI</span><span class="row-desc">Online školenie pre malé firmy a živnostníkov: ako pracovať s ChatGPT a Claude na vlastných mailoch, ponukách a tabuľkách, jeden na jedného.</span><span class="row-tags">AI · Školenia · Online</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a><a class="row" href="https://aiucenie.online/nastavenie-ai/" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/nastavenie-ai.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">Nastavenie AI pre firmu</span><span class="row-kind">ChatGPT a Claude napojené na prácu</span><span class="row-desc">Firme nastavím ChatGPT alebo Claude tak, aby poznal jej ceny, služby a tón a videl do mailu, kalendára a dokumentov. Odpovede a ponuky potom pripraví AI, človek ich len skontroluje a odošle.</span><span class="row-tags">AI · Nastavenie na mieru · Pre firmy</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a></div><div class="group"><h3 class="group-title"><span>Programy a výroba na mieru</span><span class="n">4</span></h3><a class="row" href="https://rutino.online/" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/rutino.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">Rutino</span><span class="row-kind">programy na opakovanú prácu</span><span class="row-desc">Napíšem firme program na prácu, ktorú robí stále dookola: cenové ponuky, faktúry z PDF či zákazky v Exceli. Program aj zdrojový kód potom patria firme.</span><span class="row-tags">Automatizácie · Na mieru</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a><a class="row" href="https://efaktury.apoliak.sk/" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/efaktury.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">Revízor</span><span class="row-kind">e-faktúry od roku 2027</span><span class="row-desc">Od 1. 1. 2027 budú firmám chodiť faktúry ako XML. Revízor z nich spraví normálnu faktúru a skontroluje ich podľa 1 144 pravidiel, bez internetu.</span><span class="row-tags">E-faktúry · Peppol · Offline</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a><a class="row" href="https://3d.apoliak.sk/" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/3d-tlac.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">Apoliak 3D</span><span class="row-kind">3D tlač na zákazku</span><span class="row-desc">Náhradné diely, držiaky, kryty a prototypy pre firmy z materiálov PLA a PETG, do veľkosti 30 × 30 × 30 cm.</span><span class="row-tags">3D tlač · PLA · PETG</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a><a class="row" href="https://chybynaskusku.online/" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/chyby-na-skusku.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">Chyby na skúšku</span><span class="row-kind">tréning na príjem objednávok</span><span class="row-desc">Krátky tréning v prehliadači, na ktorom sa nový človek na príjme objednávok naučí chyby, ktoré sa vo firme opakujú, skôr než ich spraví u zákazníka.</span><span class="row-tags">Tréning · Veľkoobchod</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a></div></div><div class="sub-head" id="section-projects"><h3 class="sub-title">Vlastné projekty</h3><span class="n">7</span></div><div class="rows two"><a class="row" href="https://www.wireadvise.net/" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/wireadvise.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">wireadvise.net</span><span class="row-kind">firemný web (USA)</span><span class="row-desc">Kompletný vývoj a nasadenie responzívnej webovej stránky pre americkú spoločnosť wireadvise. Frontend, optimalizácia rýchlosti, technická údržba a priebežné aktualizácie.</span><span class="row-tags">HTML · CSS · Responsive · Client Project · Live</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a><a class="row" href="https://apoliak7777.github.io/Christmas-timer/" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/christmas-timer.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">Vianočný odpočet</span><span class="row-desc">Odpočet do Vianoc v štýle tlačenej pohľadnice: nočná dedinka pod Tatrami so snežením, adventný kalendár, veniec, Tichá noc a pozdrav, ktorý sa dá poslať odkazom.</span><span class="row-tags">HTML · CSS · JavaScript · Animácie · Live</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a><a class="row" href="https://ipinfo.apoliak.sk/" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/ipinfo.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">IP Infos</span><span class="row-kind">moja IP a údaje o adrese</span><span class="row-desc">Ukáže tvoju verejnú IP hneď po otvorení a k tomu geolokáciu a poskytovateľa. Do poľa sa dá zadať aj cudzia IP alebo doména.</span><span class="row-tags">Vanilla JS · API · Vlastná subdoména · Live</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a><a class="row" href="https://apoliak7777.github.io/Hosting_Website/" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/minecraft-hosting.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">Minecraft Hosting</span><span class="row-kind">web hostingu serverov</span><span class="row-desc">Web pre hosting Minecraft serverov s balíčkami a cenníkom, postavený v Reacte a Vite.</span><span class="row-tags">React · Vite · JavaScript</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a><a class="row" href="https://apoliak7777.github.io/maintenance-website/" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/maintenance.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">Maintenance stránka</span><span class="row-desc">Odstávková stránka, ktorá sa dá nasadiť na web počas údržby, aby návštevník nevidel chybu servera.</span><span class="row-tags">HTML · CSS · PHP</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a><a class="row" href="https://apoliak7777.github.io/love-website/" target="_blank" rel="noopener"><span class="row-thumb is-code" aria-hidden="true">&lt;/&gt;</span><span class="row-text"><span class="row-title">Navždy spolu</span><span class="row-desc">Osobná stránka s odpočtom spoločného času a vlastnými animáciami v CSS, spravená ako darček.</span><span class="row-tags">CSS · Animácie · Osobný projekt</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a><a class="row" href="https://github.com/Apoliak7777/Apoliak-CV-online" target="_blank" rel="noopener"><span class="row-thumb" aria-hidden="true"><img src="projekty-nahlady/cv-online.webp" alt="" loading="lazy" decoding="async" width="960" height="600"></span><span class="row-text"><span class="row-title">Toto portfólio (cvonline)</span><span class="row-desc">Statické dvojjazyčné CV/portfólio bez frameworku — obsah v jednom súbore, svetlý aj tmavý režim, SEO, tlač do PDF a pripravené na bezplatný hosting.</span><span class="row-tags">HTML · CSS · JavaScript · Open Source</span></span><span class="row-arrow" aria-hidden="true">&#8599;</span></a></div><a class="all-projects" href="projekty.html">Pozrieť všetky projekty<span class="n">8</span> <span aria-hidden="true">&#8594;</span></a></div></section><section class="sec reveal" id="section-experience"><div class="sec-head"><h2 class="sec-title">Cesta</h2><span class="sec-count">8</span></div><p class="sec-lead">Práca, škola a certifikáty rok po roku.</p><div class="journey"><div class="year is-now"><div class="year-num"><span>2026</span></div><div class="year-items"><article class="jr exp is-current"><div class="jr-when"><span>2026 — teraz</span><span class="jr-kind">podnikanie · teraz</span></div><div class="jr-body"><h3 class="jr-title">Vlastné podnikanie</h3><div class="jr-org">Apoliak — weby, AI a online služby pre firmy</div><p class="jr-desc">Pod vlastnou značkou prevádzkujem jedenásť online služieb: od webov na mieru pre malé firmy cez AI školenia a e-faktúry až po osobného AI asistenta Jarvis. Služby navrhujem, staviam a prevádzkujem sám.</p></div></article><article class="jr exp is-current"><div class="jr-when"><span>2026 — teraz</span><span class="jr-kind">práca · teraz</span></div><div class="jr-body"><h3 class="jr-title">Administratíva, Odoo a IT</h3><div class="jr-org">4B2B advisory s. r. o., Bratislava</div><p class="jr-desc">Administratívna agenda firmy, práca v ERP systéme Odoo a IT úlohy.</p></div></article><article class="jr exp"><div class="jr-when"><span>Január – Júl 2026</span><span class="jr-kind">práca</span></div><div class="jr-body"><h3 class="jr-title">Zamestnanec</h3><div class="jr-org">Cinema City Slovakia — Eurovea, Bratislava</div><p class="jr-desc">Zákaznícky servis, predaj lístkov a starostlivosť o návštevníkov. Rozvinul som komunikačné a organizačné zručnosti v rýchlom prostredí.</p></div></article><article class="jr exp"><div class="jr-when"><span>Máj – Jún 2026</span><span class="jr-kind">práca</span></div><div class="jr-body"><h3 class="jr-title">Erazmus stáž — Servisný technik</h3><div class="jr-org">Penax — Petr Sýba s.r.o., Teplice-Kladruby, Česko</div><p class="jr-desc">Praktická stáž v servise. Získavanie skúseností s technickou prácou, náradím a riešením problémov.</p></div></article><a class="jr jr-certs" href="#section-certificates"><div class="jr-when"><span class="jr-kind">certifikáty</span></div><div class="jr-body"><div class="jr-title">29 certifikátov <span aria-hidden="true">&#8594;</span></div><div class="jr-org">Anthropic (20), Cisco Networking Academy (8), Odoo S.A. (1)</div></div></a></div></div><div class="year"><div class="year-num"><span>2025</span></div><div class="year-items"><article class="jr exp"><div class="jr-when"><span>November 2025</span><span class="jr-kind">práca</span></div><div class="jr-body"><h3 class="jr-title">Web Developer (projektová spolupráca)</h3><div class="jr-org">wireadvise, Miami, USA</div><p class="jr-desc">Kompletný vývoj a realizácia webovej stránky na mieru. Zabezpečenie technickej správy a pravidelnej údržby firemných webových portálov, optimalizácia výkonu a používateľského prostredia pre vyššiu stabilitu webu.</p></div></article><a class="jr jr-certs" href="#section-certificates"><div class="jr-when"><span class="jr-kind">certifikáty</span></div><div class="jr-body"><div class="jr-title">1 certifikát <span aria-hidden="true">&#8594;</span></div><div class="jr-org">Vanderbilt University · Coursera</div></div></a></div></div><div class="year"><div class="year-num"><span>2024</span></div><div class="year-items"><article class="jr exp"><div class="jr-when"><span>November 2024 – November 2025</span><span class="jr-kind">práca</span></div><div class="jr-body"><h3 class="jr-title">Zamestnanec</h3><div class="jr-org">McDonald&#39;s — DH Gastronomy s. r. o., Bratislava</div><p class="jr-desc">Práca v tíme, obsluha zákazníkov a dodržiavanie štandardov. Rozvíjal som schopnosť pracovať pod tlakom a v tíme.</p></div></article></div></div><div class="year"><div class="year-num"><span>2023</span></div><div class="year-items"><article class="jr edu is-current" id="section-education"><div class="jr-when"><span>September 2023 — doteraz</span><span class="jr-kind">škola · študujem</span></div><div class="jr-body"><h3 class="jr-title">Elektrotechnika v doprave a telekomunikáciách</h3><div class="jr-org">Stredná priemyselná škola dopravná, Kvačalova 20, Bratislava</div><p class="jr-desc">Štúdium zamerané na elektrotechniku, telekomunikácie a technické systémy v doprave.</p></div></article><a class="jr jr-certs" href="#section-certificates"><div class="jr-when"><span class="jr-kind">certifikáty</span></div><div class="jr-body"><div class="jr-title">1 certifikát <span aria-hidden="true">&#8594;</span></div><div class="jr-org">STEP IT Academy</div></div></a></div></div><div class="year"><div class="year-num"><span>2019</span></div><div class="year-items"><article class="jr edu"><div class="jr-when"><span>September 2019 – September 2023</span><span class="jr-kind">škola</span></div><div class="jr-body"><h3 class="jr-title">Programovací kurz – STEP IT Academy Junior</h3><div class="jr-org">IT Step Academy, Bratislava</div><p class="jr-desc">Viacročný kurz programovania a základov IT pre mladých.</p></div></article></div></div></div></section><section class="sec reveal" id="section-skills"><div class="sec-head"><h2 class="sec-title">Schopnosti</h2><span class="sec-count">6</span></div><div class="skill-rows"><div class="skill"><span class="skill-name">Web Development</span><span class="skill-detail">HTML5, CSS3, JavaScript, responzívny dizajn, weby na vlastných doménach</span></div><div class="skill"><span class="skill-name">Programovanie</span><span class="skill-detail">JavaScript a Python (certifikáty Cisco), základy z kurzu IT Step Academy</span></div><div class="skill"><span class="skill-name">Umelá inteligencia</span><span class="skill-detail">ChatGPT a Claude v praxi, prompt engineering, AI asistenti a automatizácie, 20 certifikátov od Anthropicu</span></div><div class="skill"><span class="skill-name">Odoo ERP</span><span class="skill-detail">Nastavenie aplikácií, demo inštancie pre klientov, import dát a PDF šablóny</span></div><div class="skill"><span class="skill-name">Technické nástroje</span><span class="skill-detail">Git a GitHub, Linux, Microsoft Office (Word, Excel, PowerPoint)</span></div><div class="skill"><span class="skill-name">Jazyky</span><span class="skill-detail">Slovenčina (C2 – rodný), Angličtina (B1 – mierne pokročilý)</span></div></div><div class="sub-head" id="section-interests"><h3 class="sub-title">Záujmy</h3></div><div class="interest-grid"><div class="interest"><div class="interest-name">Programovanie a AI</div><div class="interest-detail">Tvorba vlastných projektov, testovanie a porovnávanie nových AI modelov</div></div><div class="interest"><div class="interest-name">Šport</div><div class="interest-detail">Behanie, plávanie a bicyklovanie</div></div><div class="interest"><div class="interest-name">YouTube tvorba</div><div class="interest-detail">Natáčanie a strih vlastného obsahu</div></div><div class="interest"><div class="interest-name">Hry</div><div class="interest-detail">PC hry a modding vo voľnom čase</div></div></div></section><section class="sec reveal" id="section-certificates"><div class="sec-head"><h2 class="sec-title">Certifikáty</h2><span class="sec-count">31</span></div><div class="sec-body"><div class="cert-group" style="--cg:var(--accent-2)"><div class="cert-group-head"><span class="cert-issuer-dot"></span><h3 class="cert-issuer">Anthropic</h3><span class="cert-badge">20 certifikátov</span><span class="cert-when">Máj 2026 – September 2026</span></div><div class="cert-chips cert-gallery"><button type="button" class="cert-card" data-lb="0" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Claude 101"><span class="cert-thumb"><img src="certifikaty/nahlady/claude-101.webp" alt="" loading="lazy" decoding="async" width="560" height="424"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Claude 101</span></span></button><button type="button" class="cert-card" data-lb="1" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Claude Code 101"><span class="cert-thumb"><img src="certifikaty/nahlady/claude-code-101.webp" alt="" loading="lazy" decoding="async" width="560" height="417"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Claude Code 101</span></span></button><button type="button" class="cert-card" data-lb="2" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Claude Code in Action"><span class="cert-thumb"><img src="certifikaty/nahlady/claude-code-in-action.webp" alt="" loading="lazy" decoding="async" width="560" height="415"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Claude Code in Action</span></span></button><button type="button" class="cert-card" data-lb="3" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Introduction to Claude Cowork"><span class="cert-thumb"><img src="certifikaty/nahlady/claude-cowork.webp" alt="" loading="lazy" decoding="async" width="560" height="416"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Introduction to Claude Cowork</span></span></button><button type="button" class="cert-card" data-lb="4" aria-haspopup="dialog" aria-label="Zobraziť certifikát: AI Fluency: Framework &amp; Foundations"><span class="cert-thumb"><img src="certifikaty/nahlady/ai-fluency-framework-foundations.webp" alt="" loading="lazy" decoding="async" width="560" height="415"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">AI Fluency: Framework &amp; Foundations</span></span></button><button type="button" class="cert-card" data-lb="5" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Claude with the Anthropic API"><span class="cert-thumb"><img src="certifikaty/nahlady/claude-anthropic-api.webp" alt="" loading="lazy" decoding="async" width="560" height="420"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Claude with the Anthropic API</span></span></button><button type="button" class="cert-card" data-lb="6" aria-haspopup="dialog" aria-label="Zobraziť certifikát: AI Fluency: AI Capabilities &amp; Limitations"><span class="cert-thumb"><img src="certifikaty/nahlady/ai-fluency-capabilities-limitations.webp" alt="" loading="lazy" decoding="async" width="560" height="423"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">AI Fluency: AI Capabilities &amp; Limitations</span></span></button><button type="button" class="cert-card" data-lb="7" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Introduction to Subagents"><span class="cert-thumb"><img src="certifikaty/nahlady/subagents.webp" alt="" loading="lazy" decoding="async" width="560" height="408"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Introduction to Subagents</span></span></button><button type="button" class="cert-card" data-lb="8" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Introduction to Agent Skills"><span class="cert-thumb"><img src="certifikaty/nahlady/agent-skills.webp" alt="" loading="lazy" decoding="async" width="560" height="426"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Introduction to Agent Skills</span></span></button><button type="button" class="cert-card" data-lb="9" aria-haspopup="dialog" aria-label="Zobraziť certifikát: AI Fluency for Nonprofits"><span class="cert-thumb"><img src="certifikaty/nahlady/ai-fluency-nonprofits.webp" alt="" loading="lazy" decoding="async" width="560" height="414"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">AI Fluency for Nonprofits</span></span></button><button type="button" class="cert-card" data-lb="10" aria-haspopup="dialog" aria-label="Zobraziť certifikát: AI Fluency for Students"><span class="cert-thumb"><img src="certifikaty/nahlady/ai-fluency-students.webp" alt="" loading="lazy" decoding="async" width="560" height="417"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">AI Fluency for Students</span></span></button><button type="button" class="cert-card" data-lb="11" aria-haspopup="dialog" aria-label="Zobraziť certifikát: AI Fluency for Educators"><span class="cert-thumb"><img src="certifikaty/nahlady/ai-fluency-educators.webp" alt="" loading="lazy" decoding="async" width="560" height="418"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">AI Fluency for Educators</span></span></button><button type="button" class="cert-card" data-lb="12" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Model Context Protocol: Advanced Topics"><span class="cert-thumb"><img src="certifikaty/nahlady/mcp-advanced-topics.webp" alt="" loading="lazy" decoding="async" width="560" height="418"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Model Context Protocol: Advanced Topics</span></span></button><button type="button" class="cert-card" data-lb="13" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Introduction to Model Context Protocol"><span class="cert-thumb"><img src="certifikaty/nahlady/mcp-introduction.webp" alt="" loading="lazy" decoding="async" width="560" height="421"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Introduction to Model Context Protocol</span></span></button><button type="button" class="cert-card" data-lb="14" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Claude with Google Vertex AI"><span class="cert-thumb"><img src="certifikaty/nahlady/claude-google-vertex-ai.webp" alt="" loading="lazy" decoding="async" width="560" height="413"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Claude with Google Vertex AI</span></span></button><button type="button" class="cert-card" data-lb="15" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Claude with Amazon Bedrock"><span class="cert-thumb"><img src="certifikaty/nahlady/claude-amazon-bedrock.webp" alt="" loading="lazy" decoding="async" width="560" height="425"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Claude with Amazon Bedrock</span></span></button><button type="button" class="cert-card" data-lb="16" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Claude Platform 101"><span class="cert-thumb"><img src="certifikaty/nahlady/claude-platform-101.webp" alt="" loading="lazy" decoding="async" width="560" height="422"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Claude Platform 101</span></span></button><button type="button" class="cert-card" data-lb="17" aria-haspopup="dialog" aria-label="Zobraziť certifikát: AI Fluency for Builders"><span class="cert-thumb"><img src="certifikaty/nahlady/ai-fluency-builders.webp" alt="" loading="lazy" decoding="async" width="560" height="410"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">AI Fluency for Builders</span></span></button><button type="button" class="cert-card" data-lb="18" aria-haspopup="dialog" aria-label="Zobraziť certifikát: AI Fluency for K-12 Educators"><span class="cert-thumb"><img src="certifikaty/nahlady/ai-fluency-k12-educators.webp" alt="" loading="lazy" decoding="async" width="560" height="421"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">AI Fluency for K-12 Educators</span></span></button><button type="button" class="cert-card" data-lb="19" aria-haspopup="dialog" aria-label="Zobraziť certifikát: AI Fluency for Creative Work"><span class="cert-thumb"><img src="certifikaty/nahlady/ai-fluency-creative-work.webp" alt="" loading="lazy" decoding="async" width="560" height="412"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">AI Fluency for Creative Work</span></span></button></div></div><div class="cert-group" style="--cg:var(--accent-3)"><div class="cert-group-head"><span class="cert-issuer-dot"></span><h3 class="cert-issuer">Vanderbilt University · Coursera</h3><span class="cert-badge">1 certifikát</span><span class="cert-when">December 2025</span></div><div class="cert-chips cert-gallery"><button type="button" class="cert-card" data-lb="20" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Prompt Engineering for ChatGPT"><span class="cert-thumb"><img src="certifikaty/nahlady/coursera-prompt-engineering-chatgpt.webp" alt="" loading="lazy" decoding="async" width="560" height="425"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Prompt Engineering for ChatGPT</span></span></button></div></div><div class="cert-group" style="--cg:var(--accent)"><div class="cert-group-head"><span class="cert-issuer-dot"></span><h3 class="cert-issuer">Cisco Networking Academy</h3><span class="cert-badge">8 certifikátov</span><span class="cert-when">September 2026</span></div><div class="cert-chips cert-gallery"><button type="button" class="cert-card" data-lb="21" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Introduction to Cybersecurity"><span class="cert-thumb"><img src="certifikaty/nahlady/cisco-introduction-cybersecurity.webp" alt="" loading="lazy" decoding="async" width="560" height="421"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Introduction to Cybersecurity</span></span></button><button type="button" class="cert-card" data-lb="22" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Networking Basics"><span class="cert-thumb"><img src="certifikaty/nahlady/cisco-networking-basics.webp" alt="" loading="lazy" decoding="async" width="560" height="433"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Networking Basics</span></span></button><button type="button" class="cert-card" data-lb="23" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Getting Started with Cisco Packet Tracer"><span class="cert-thumb"><img src="certifikaty/nahlady/cisco-packet-tracer-getting-started.webp" alt="" loading="lazy" decoding="async" width="560" height="379"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Getting Started with Cisco Packet Tracer</span></span></button><button type="button" class="cert-card" data-lb="24" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Exploring Networking with Cisco Packet Tracer"><span class="cert-thumb"><img src="certifikaty/nahlady/cisco-packet-tracer-networking.webp" alt="" loading="lazy" decoding="async" width="560" height="379"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Exploring Networking with Cisco Packet Tracer</span></span></button><button type="button" class="cert-card" data-lb="25" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Exploring Internet of Things with Cisco Packet Tracer"><span class="cert-thumb"><img src="certifikaty/nahlady/cisco-packet-tracer-iot.webp" alt="" loading="lazy" decoding="async" width="560" height="379"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Exploring Internet of Things with Cisco Packet Tracer</span></span></button><button type="button" class="cert-card" data-lb="26" aria-haspopup="dialog" aria-label="Zobraziť certifikát: JavaScript Essentials 1"><span class="cert-thumb"><img src="certifikaty/nahlady/cisco-javascript-essentials-1.webp" alt="" loading="lazy" decoding="async" width="560" height="379"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">JavaScript Essentials 1</span></span></button><button type="button" class="cert-card" data-lb="27" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Python Essentials 1"><span class="cert-thumb"><img src="certifikaty/nahlady/cisco-python-essentials-1.webp" alt="" loading="lazy" decoding="async" width="560" height="379"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Python Essentials 1</span></span></button><button type="button" class="cert-card" data-lb="28" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Creating Compelling Reports"><span class="cert-thumb"><img src="certifikaty/nahlady/cisco-creating-compelling-reports.webp" alt="" loading="lazy" decoding="async" width="560" height="379"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Creating Compelling Reports</span></span></button></div></div><div class="cert-group" style="--cg:var(--accent-2)"><div class="cert-group-head"><span class="cert-issuer-dot"></span><h3 class="cert-issuer">Odoo S.A.</h3><span class="cert-badge">1 certifikát</span><span class="cert-when">September 2026</span></div><div class="cert-chips cert-gallery"><button type="button" class="cert-card" data-lb="29" aria-haspopup="dialog" aria-label="Zobraziť certifikát: Odoo Functional Certification - Sample"><span class="cert-thumb"><img src="certifikaty/nahlady/odoo-functional-certification-sample.webp" alt="" loading="lazy" decoding="async" width="560" height="396"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">Odoo Functional Certification - Sample</span></span></button></div></div><div class="cert-group" style="--cg:var(--accent-3)"><div class="cert-group-head"><span class="cert-issuer-dot"></span><h3 class="cert-issuer">STEP IT Academy</h3><span class="cert-badge">1 certifikát</span><span class="cert-when">2023</span></div><div class="cert-chips cert-gallery"><button type="button" class="cert-card" data-lb="30" aria-haspopup="dialog" aria-label="Zobraziť certifikát: STEP IT Academy Junior"><span class="cert-thumb"><img src="certifikaty/nahlady/step-it-academy-junior.webp" alt="" loading="lazy" decoding="async" width="560" height="391"></span><span class="cert-card-body"><span class="cert-tick">&#10003;</span><span class="cert-name">STEP IT Academy Junior</span></span></button></div></div></div></section></div><section class="contact" id="kontakt"><div class="wrap"><h2 class="contact-title">Napíšte mi.</h2><p class="contact-lead">Potrebujete web, nastaviť AI alebo program na mieru? Napíšte mi alebo zavolajte.</p><div class="contact-grid"><a class="clink" href="mailto:alexpoliak21@gmail.com"><span class="lk"><span class="lk-label">e-mail</span><span class="lk-val">alexpoliak21@gmail.com</span></span><span class="arr" aria-hidden="true">&#8599;</span></a><a class="clink" href="tel:+421918223478"><span class="lk"><span class="lk-label">telefón</span><span class="lk-val">+421 918 223 478</span></span><span class="arr" aria-hidden="true">&#8599;</span></a><a class="clink" href="https://github.com/Apoliak7777" target="_blank" rel="noopener"><span class="lk"><span class="lk-label">GitHub</span><span class="lk-val">github.com/Apoliak7777</span></span><span class="arr" aria-hidden="true">&#8599;</span></a></div><div class="contact-cta"><a class="btn btn-main" href="mailto:alexpoliak21@gmail.com">Napísať e-mail <span class="arr" aria-hidden="true">&#8594;</span></a><button type="button" class="btn btn-ghost print-cv">Stiahnuť CV (PDF) <span aria-hidden="true">&#8595;</span></button></div><footer class="foot"><span>&copy; 2026 Alex Poliak</span><span class="foot-right"><a href="mailto:alexpoliak21@gmail.com" class="copy-email" data-email="alexpoliak21@gmail.com">alexpoliak21@gmail.com</a><button type="button" class="to-top">hore &#8593;</button></span></footer></div></section><!--APP:END-->
   </main>
 
   <!-- DÁTA -->
@@ -124,31 +136,56 @@
       var p = String(name || '').trim().split(/\s+/);
       return (((p[0] || '')[0] || '') + ((p[1] || '')[0] || '')).toUpperCase() || 'CV';
     }
-    // slovenské skloňovanie počtu certifikátov: 1 = certifikát, 2–4 = certifikáty, 5+ = certifikátov
-    function plCert(n, l) {
-      if (l === 'sk') return n === 1 ? 'certifikát' : (n >= 2 && n <= 4 ? 'certifikáty' : 'certifikátov');
-      return n === 1 ? 'certificate' : 'certificates';
+    // slovenské skloňovanie: 1 = prvý tvar, 2–4 = druhý, 5+ = tretí; v angličtine 1 / viac
+    function pl(n, forms, l) {
+      var f = forms[l] || forms.sk;
+      if (l === 'sk') return n === 1 ? f[0] : (n >= 2 && n <= 4 ? f[1] : f[2]);
+      return n === 1 ? f[0] : f[1];
     }
-    // text rozdelený na slová — pri odhalení každé slovo vyjde zospodu (CSS .split .w)
-    function splitWords(str) {
-      return String(str).split(/\s+/).filter(Boolean).map(function (w, i) {
-        return '<span class="w"><span style="--wi:' + i + '">' + esc(w) + '</span></span>';
-      }).join(' ');
+    var WORDS = {
+      cert: { sk: ['certifikát', 'certifikáty', 'certifikátov'], en: ['certificate', 'certificates'] },
+      biz:  { sk: ['vlastná služba', 'vlastné služby', 'vlastných služieb'], en: ['own service', 'own services'] },
+      bizShort: { sk: ['služba', 'služby', 'služieb'], en: ['service', 'services'] },
+      proj: { sk: ['vlastný projekt', 'vlastné projekty', 'vlastných projektov'], en: ['own project', 'own projects'] },
+      projShort: { sk: ['projekt', 'projekty', 'projektov'], en: ['project', 'projects'] },
+      exp:  { sk: ['pracovná skúsenosť', 'pracovné skúsenosti', 'pracovných skúseností'], en: ['work experience', 'work experiences'] }
+    };
+    function plCert(n, l) { return pl(n, WORDS.cert, l); }
+    // veľká veta v úvode: časť v [hranatých zátvorkách] dostane zvýrazňovač
+    function markText(str) {
+      return esc(str).replace(/\[([^\]]+)\]/g, '<mark>$1</mark>');
     }
-    // náhľad projektu, ktorý nemá živý web — tmavé okno s cestou k repozitáru
+    // „Meno — čo to je" → meno a popisok (pomlčka s medzerami)
+    function splitTitle(str) {
+      var m = /^(.*?)\s+[—–]\s+(.*)$/.exec(String(str));
+      return m ? { name: m[1], kind: m[2] } : { name: String(str), kind: '' };
+    }
+    // posledný rok v texte ("Máj 2026" → 2026)
+    function yearOf(str) {
+      var m = String(str || '').match(/\d{4}/g);
+      return m ? parseInt(m[m.length - 1], 10) : null;
+    }
+    // adresa / číslo tak, ako sa má ukázať človeku
+    function linkValue(u) {
+      var raw = String(u || '');
+      var val = raw.replace(/^mailto:/i, '').replace(/^tel:/i, '').replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+      if (/^tel:/i.test(raw)) val = val.replace(/^(\+\d{3})(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4');
+      return val;
+    }
+    // „okno s kódom" pre projekt, ktorý nemá náhľad webu (použité na veľkej karte)
     function codeShot(owner, repo) {
       return '<span class="project-shot is-code" aria-hidden="true"><span class="shot-bar"><i></i><i></i><i></i></span>'
            + '<span class="shot-img"><span class="code-c">// ' + (lang === 'sk' ? 'zdrojový kód' : 'source code') + '</span>'
            + '<span class="code-u">github.com/' + esc(owner) + '/</span>'
            + '<span class="code-n">' + esc(repo) + '</span></span></span>';
     }
-    // 3D naklonenie kartičiek za myšou — len pri myši (nie dotyk) a bez „obmedziť pohyb"
+    // 3D naklonenie certifikátov za myšou — len pri myši (nie dotyk) a bez „obmedziť pohyb"
     var canTilt = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches
                   && !matchMedia('(prefers-reduced-motion: reduce)').matches);
     function bindTilt() {
       if (!canTilt) return;
-      document.querySelectorAll('.cert-card, .project.has-shot').forEach(function (el) {
-        var max = el.classList.contains('cert-card') ? 7 : 3;
+      document.querySelectorAll('.cert-card').forEach(function (el) {
+        var max = 7;
         el.onpointermove = function (e) {
           var r = el.getBoundingClientRect();
           var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -225,6 +262,10 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
     }
+    function setMeta(sel, val, attr, id) {
+      var el = id ? document.getElementById(id) : document.querySelector(sel);
+      if (el) el.setAttribute(attr || 'content', val || '');
+    }
     function updateSeo(m, descTxt) {
       var site = getSiteUrl();
       var og = absUrl(m.ogImage || 'og-image.svg');
@@ -232,12 +273,13 @@
       setMeta('meta[property="og:description"]', descTxt, 'content');
       setMeta('meta[name="twitter:image"]', og, 'content', 'tw-image');
       setMeta('meta[property="og:image"]', og, 'content', 'og-image');
-      setMeta('meta[property="og:url"]', site, 'content', 'og-url');
-      setMeta('link#canonical', site, 'href', 'canonical');
+      setMeta('meta[property="og:url"]', site ? site + '/' : '', 'content', 'og-url');
+      setMeta('link#canonical', site ? site + '/' : '', 'href', 'canonical');
       updateHreflang(site);
       var old = document.getElementById('ld-person');
       if (old) old.remove();
       var links = (D.links || []).map(function (lk) { return safeUrl(lk.url); }).filter(isExternal);
+      // vlastné služby patria do sameAs/owns? Nie — len ako to, čo robí (knowsAbout z názvov schopností)
       var script = document.createElement('script');
       script.id = 'ld-person';
       script.type = 'application/ld+json';
@@ -248,11 +290,12 @@
         jobTitle: t((D.hero || {}).role, lang),
         description: descTxt,
         email: (D.footer || {}).email || undefined,
-        url: site || undefined,
+        url: site ? site + '/' : undefined,
         image: og || undefined,
         birthDate: m.birthISO || undefined,
         telephone: (D.links || []).reduce(function (acc, lk) { return acc || (/^tel:/i.test(String(lk.url || '')) ? String(lk.url).replace(/^tel:/i, '') : ''); }, '') || undefined,
         address: t(m.location, lang) ? { '@type': 'PostalAddress', addressLocality: m.locality || t(m.location, lang), addressCountry: 'SK' } : undefined,
+        knowsAbout: (D.skills || []).map(function (s) { return t(s.name, lang); }).filter(Boolean),
         sameAs: links.length ? links : undefined
       });
       document.head.appendChild(script);
@@ -268,9 +311,369 @@
         link.id = pair[1];
         link.rel = 'alternate';
         link.hreflang = pair[0];
-        link.href = site + (location.search || '');
+        link.href = site + '/' + (location.search || '');
         document.head.appendChild(link);
       });
+    }
+
+    /* ---- stavebné kúsky ---------------------------------------------------- */
+    function linkAttrs(url) {
+      return ' href="' + esc(url) + '"' + (isExternal(url) ? ' target="_blank" rel="noopener"' : '');
+    }
+    // veľká karta hlavnej služby: okno s webom hore, pod ním meno, popisok, text a štítky
+    function featureCard(p) {
+      var url = safeUrl(p.url);
+      var st = splitTitle(t(p.title, lang));
+      var tags = (p.tags || []).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
+      var tag = url ? 'a' : 'div';
+      var shot = '';
+      if (p.img) {
+        shot = '<span class="project-shot" aria-hidden="true"><span class="shot-bar"><i></i><i></i><i></i></span>'
+             + '<span class="shot-img"><img src="' + esc(safeUrl(p.img)) + '" alt="" loading="lazy" decoding="async" width="960" height="600"></span></span>';
+      } else {
+        var gh = /github\.com\/([^\/]+)\/([^\/?#]+)/i.exec(p.url || '');
+        if (gh) shot = codeShot(gh[1], gh[2]);
+      }
+      return '<' + tag + ' class="project featured' + (shot ? ' has-shot' : '') + '"' + (url ? linkAttrs(url) : '') + '>'
+           + shot
+           + '<span class="project-body">'
+           + '<span class="project-head"><span class="project-title">' + esc(st.name)
+           + (st.kind ? '<span class="project-kind">' + esc(st.kind) + '</span>' : '') + '</span>'
+           + '<span class="project-head-right"><span class="project-badge">' + (lang === 'sk' ? 'Hlavný' : 'Featured') + '</span>'
+           + (url ? '<span class="project-arrow" aria-hidden="true">&#8599;</span>' : '') + '</span></span>'
+           + '<span class="project-desc">' + esc(t(p.desc, lang)) + '</span>'
+           + (tags ? '<span class="project-tags">' + tags + '</span>' : '')
+           + '</span></' + tag + '>';
+    }
+    // riadok služby alebo projektu: malý náhľad webu, meno, popisok, text
+    function rowHtml(p) {
+      var url = safeUrl(p.url);
+      var st = splitTitle(t(p.title, lang));
+      var tag = url ? 'a' : 'div';
+      var thumb = p.img
+        ? '<span class="row-thumb" aria-hidden="true"><img src="' + esc(safeUrl(p.img)) + '" alt="" loading="lazy" decoding="async" width="960" height="600"></span>'
+        : '<span class="row-thumb is-code" aria-hidden="true">&lt;/&gt;</span>';
+      return '<' + tag + ' class="row"' + (url ? linkAttrs(url) : '') + '>' + thumb
+           + '<span class="row-text"><span class="row-title">' + esc(st.name) + '</span>'
+           + (st.kind ? '<span class="row-kind">' + esc(st.kind) + '</span>' : '')
+           + '<span class="row-desc">' + esc(t(p.desc, lang)) + '</span>'
+           + ((p.tags || []).length ? '<span class="row-tags">' + p.tags.map(esc).join(' · ') + '</span>' : '')
+           + '</span>' + (url ? '<span class="row-arrow" aria-hidden="true">&#8599;</span>' : '<span></span>')
+           + '</' + tag + '>';
+    }
+    function secHead(title, count) {
+      return '<div class="sec-head"><h2 class="sec-title">' + esc(title) + '</h2>'
+           + (count != null && count !== '' ? '<span class="sec-count">' + esc(String(count)) + '</span>' : '') + '</div>';
+    }
+
+    function statsHtml() {
+      var cells = [];
+      var biz = (D.businesses || []).length, proj = (D.projects || []).length;
+      var certs = (D.certificates || []).length, exp = (D.experience || []).length;
+      if (biz)   cells.push({ n: biz, label: pl(biz, WORDS.biz, lang), href: '#section-businesses' });
+      if (proj)  cells.push({ n: proj, label: pl(proj, WORDS.proj, lang), href: '#section-projects' });
+      if (certs) cells.push({ n: certs, plus: true, label: plCert(certs, lang), href: '#section-certificates' });
+      if (exp)   cells.push({ n: exp, label: pl(exp, WORDS.exp, lang), href: '#section-experience' });
+      if (cells.length < 2) return '';
+      var s = '<div class="wrap"><div class="stats">';
+      cells.forEach(function (c) {
+        s += '<a class="stat" href="' + c.href + '"><span class="stat-num" data-target="' + c.n + '"><span class="stat-val">' + c.n + '</span>'
+           + (c.plus ? '<span class="plus">+</span>' : '') + '</span>'
+           + '<span class="stat-label">' + esc(c.label) + '</span></a>';
+      });
+      return s + '</div></div>';
+    }
+
+    function businessesHtml() {
+      var sec = D.sections || {}, cfg = sec.businesses || {}, pcfg = sec.projects || {};
+      var biz = (cfg.show === false) ? [] : (D.businesses || []);
+      var projects = (pcfg.show === false) ? [] : (D.projects || []);
+      if (!biz.length && !projects.length) return '';
+      var count = [];
+      if (biz.length) count.push(biz.length + ' ' + pl(biz.length, WORDS.bizShort, lang));
+      if (projects.length) count.push(projects.length + ' ' + pl(projects.length, WORDS.projShort, lang));
+      var s = '<section class="sec reveal" id="section-businesses">' + secHead(t(cfg.label, lang) || t(pcfg.label, lang), count.join(' · '));
+      if (t(cfg.lead, lang)) s += '<p class="sec-lead">' + esc(t(cfg.lead, lang)) + '</p>';
+      s += '<div class="sec-body">';
+      var featured = biz.filter(function (b) { return b.featured; });
+      var rest = biz.filter(function (b) { return !b.featured; });
+      if (featured.length) s += '<div class="grid">' + featured.map(featureCard).join('') + '</div>';
+      if (rest.length) {
+        if (featured.length && t(cfg.servicesLabel, lang)) {
+          s += '<div class="sub-head"><h3 class="sub-title">' + esc(t(cfg.servicesLabel, lang)) + '</h3><span class="n">' + rest.length + '</span></div>';
+        }
+        // skupiny podľa poľa cat; čo do žiadnej nepatrí, ide do poslednej skupiny „Ostatné"
+        var groups = (cfg.groups || []).map(function (g) { return { label: t(g.label, lang), key: g.key, items: [] }; });
+        var other = { label: lang === 'sk' ? 'Ostatné' : 'Other', items: [] };
+        rest.forEach(function (b) {
+          var g = groups.filter(function (x) { return x.key === b.cat; })[0] || other;
+          g.items.push(b);
+        });
+        if (other.items.length) groups.push(other);
+        s += '<div class="groups">';
+        groups.forEach(function (g) {
+          if (!g.items.length) return;
+          s += '<div class="group"><h3 class="group-title"><span>' + esc(g.label) + '</span><span class="n">' + g.items.length + '</span></h3>'
+             + g.items.map(rowHtml).join('') + '</div>';
+        });
+        s += '</div>';
+      }
+      if (projects.length) {
+        s += '<div class="sub-head" id="section-projects"><h3 class="sub-title">' + esc(t(pcfg.label, lang)) + '</h3><span class="n">' + projects.length + '</span></div>'
+           + '<div class="rows two">' + projects.map(rowHtml).join('') + '</div>';
+        if (pcfg.more && pcfg.more.url) {
+          s += '<a class="all-projects" href="' + esc(safeUrl(pcfg.more.url)) + '">' + esc(t(pcfg.more.label, lang))
+             + (pcfg.more.count ? '<span class="n">' + esc(String(pcfg.more.count)) + '</span>' : '') + ' <span aria-hidden="true">&#8594;</span></a>';
+        }
+      }
+      return s + '</div></section>';
+    }
+
+    // cesta: skúsenosti, vzdelanie a certifikáty na jednej časovej osi, rok po roku
+    function journeyHtml() {
+      var sec = D.sections || {}, ecfg = sec.experience || {}, dcfg = sec.education || {};
+      var exp = (ecfg.show === false) ? [] : (D.experience || []);
+      var edu = (dcfg.show === false) ? [] : (D.education || []);
+      if (!exp.length && !edu.length) return '';
+      var years = {};
+      function slot(y) { return years[y] || (years[y] = { work: [], edu: [], certs: null }); }
+      exp.forEach(function (j) { slot(j.year || yearOf(t(j.when, 'sk')) || 0).work.push(j); });
+      edu.forEach(function (e) { slot(e.year || yearOf(t(e.when, 'sk')) || 0).edu.push(e); });
+      if ((sec.certificates || {}).show !== false) {
+        (D.certificates || []).forEach(function (c) {
+          var y = yearOf(t(c.when, 'sk'));
+          if (!y) return;
+          var sl = slot(y);
+          if (!sl.certs) sl.certs = { n: 0, by: {}, order: [] };
+          var iss = t(c.issuer, lang);
+          if (sl.certs.by[iss] == null) { sl.certs.by[iss] = 0; sl.certs.order.push(iss); }
+          sl.certs.by[iss]++; sl.certs.n++;
+        });
+      }
+      var order = Object.keys(years).map(Number).sort(function (a, b) { return b - a; });
+      var total = exp.length + edu.length;
+      var s = '<section class="sec reveal" id="section-experience">' + secHead(t(ecfg.journey, lang) || t(ecfg.label, lang), total);
+      if (t(ecfg.journeyLead, lang)) s += '<p class="sec-lead">' + esc(t(ecfg.journeyLead, lang)) + '</p>';
+      s += '<div class="journey">';
+      var eduIdDone = false;
+      order.forEach(function (y, yi) {
+        var sl = years[y];
+        s += '<div class="year' + (yi === 0 ? ' is-now' : '') + '"><div class="year-num"><span>' + (y || '') + '</span></div><div class="year-items">';
+        sl.work.forEach(function (j) {
+          var kind = esc(t(j.kind, lang) || (lang === 'sk' ? 'práca' : 'work')) + (j.current ? ' · ' + (lang === 'sk' ? 'teraz' : 'now') : '');
+          s += '<article class="jr exp' + (j.current ? ' is-current' : '') + '">'
+             + '<div class="jr-when"><span>' + esc(t(j.when, lang)) + '</span><span class="jr-kind">' + kind + '</span></div>'
+             + '<div class="jr-body"><h3 class="jr-title">' + esc(t(j.title, lang)) + '</h3>'
+             + '<div class="jr-org">' + esc(t(j.company, lang)) + '</div>'
+             + (t(j.desc, lang) ? '<p class="jr-desc">' + esc(t(j.desc, lang)) + '</p>' : '') + '</div></article>';
+        });
+        sl.edu.forEach(function (e) {
+          var kind = esc(t(e.kind, lang) || (lang === 'sk' ? 'škola' : 'school')) + (e.current ? ' · ' + (lang === 'sk' ? 'študujem' : 'studying') : '');
+          s += '<article class="jr edu' + (e.current ? ' is-current' : '') + '"' + (eduIdDone ? '' : ' id="section-education"') + '>'
+             + '<div class="jr-when"><span>' + esc(t(e.when, lang)) + '</span><span class="jr-kind">' + kind + '</span></div>'
+             + '<div class="jr-body"><h3 class="jr-title">' + esc(t(e.title, lang)) + '</h3>'
+             + '<div class="jr-org">' + esc(t(e.place, lang)) + '</div>'
+             + (t(e.desc, lang) ? '<p class="jr-desc">' + esc(t(e.desc, lang)) + '</p>' : '') + '</div></article>';
+          eduIdDone = true;
+        });
+        if (sl.certs) {
+          var parts = sl.certs.order.map(function (iss) { return esc(iss) + (sl.certs.order.length > 1 ? ' (' + sl.certs.by[iss] + ')' : ''); });
+          s += '<a class="jr jr-certs" href="#section-certificates">'
+             + '<div class="jr-when"><span class="jr-kind">' + (lang === 'sk' ? 'certifikáty' : 'certificates') + '</span></div>'
+             + '<div class="jr-body"><div class="jr-title">' + sl.certs.n + ' ' + plCert(sl.certs.n, lang) + ' <span aria-hidden="true">&#8594;</span></div>'
+             + '<div class="jr-org">' + parts.join(', ') + '</div></div></a>';
+        }
+        s += '</div></div>';
+      });
+      return s + '</div></section>';
+    }
+
+    function skillsHtml() {
+      var sec = D.sections || {}, scfg = sec.skills || {}, icfg = sec.interests || {};
+      var skills = (scfg.show === false) ? [] : (D.skills || []);
+      var ints = (icfg.show === false) ? [] : (D.interests || []);
+      if (!skills.length && !ints.length) return '';
+      var s = '<section class="sec reveal" id="section-skills">' + secHead(t(skills.length ? scfg.label : icfg.label, lang), skills.length || ints.length);
+      if (skills.length) {
+        s += '<div class="skill-rows">';
+        skills.forEach(function (sk) {
+          s += '<div class="skill"><span class="skill-name">' + esc(t(sk.name, lang)) + '</span>'
+             + '<span class="skill-detail">' + esc(t(sk.detail, lang)) + '</span></div>';
+        });
+        s += '</div>';
+      }
+      if (ints.length) {
+        if (skills.length) s += '<div class="sub-head" id="section-interests"><h3 class="sub-title">' + esc(t(icfg.label, lang)) + '</h3></div>';
+        s += '<div class="interest-grid">';
+        ints.forEach(function (it) {
+          s += '<div class="interest"><div class="interest-name">' + esc(t(it.name, lang)) + '</div>'
+             + (t(it.detail, lang) ? '<div class="interest-detail">' + esc(t(it.detail, lang)) + '</div>' : '')
+             + '</div>';
+        });
+        s += '</div>';
+      }
+      return s + '</section>';
+    }
+
+    function certificatesHtml() {
+      var cfg = (D.sections || {}).certificates || {};
+      var items = (cfg.show === false) ? [] : (D.certificates || []);
+      lbList = [];
+      if (!items.length) return '';
+      // zoskupenie podľa vydavateľa, poradie = prvý výskyt
+      var groups = [], byIssuer = {};
+      items.forEach(function (c) {
+        var iss = t(c.issuer, lang) || (lang === 'sk' ? 'Ostatné' : 'Other');
+        if (!byIssuer[iss]) { byIssuer[iss] = { issuer: iss, whens: {}, items: [] }; groups.push(byIssuer[iss]); }
+        byIssuer[iss].items.push(c);
+        var w = t(c.when, lang); if (w) byIssuer[iss].whens[w] = true;
+      });
+      var palette = ['var(--accent-2)', 'var(--accent-3)', 'var(--accent)'];
+      var s = '<section class="sec reveal" id="section-certificates">' + secHead(t(cfg.label, lang), items.length) + '<div class="sec-body">';
+      groups.forEach(function (g, gi) {
+        var col = palette[gi % palette.length];
+        var whens = Object.keys(g.whens);
+        var whenTxt = whens.length ? certRange(whens, lang) : '';
+        var word = plCert(g.items.length, lang);
+        // skupina, v ktorej má niektorý certifikát obrázok, sa kreslí ako galéria kartičiek
+        var gallery = g.items.some(function (c) { return !!c.img; });
+        var preview = gallery ? CERT_PREVIEW_IMG : CERT_PREVIEW;
+        s += '<div class="cert-group" style="--cg:' + col + '">'
+           + '<div class="cert-group-head">'
+           + '<span class="cert-issuer-dot"></span>'
+           + '<h3 class="cert-issuer">' + esc(g.issuer) + '</h3>'
+           + '<span class="cert-badge">' + g.items.length + ' ' + word + '</span>'
+           + (whenTxt ? '<span class="cert-when">' + esc(whenTxt) + '</span>' : '')
+           + '</div><div class="cert-chips' + (gallery ? ' cert-gallery' : '') + '">';
+        // v galérii najprv kartičky s obrázkom, certifikáty bez obrázka pod nimi ako štítky
+        var list = gallery
+          ? g.items.filter(function (c) { return c.img; }).concat(g.items.filter(function (c) { return !c.img; }))
+          : g.items;
+        var chipsOpen = false;
+        list.forEach(function (c, ci) {
+          var hidden = ci >= preview ? ' is-hidden' : '';
+          var title = t(c.title, lang);
+          if (c.img) {
+            // kartička s náhľadom → klik otvorí certifikát vo veľkom (lightbox)
+            var li = lbList.length;
+            lbList.push({ c: c, issuer: g.issuer });
+            s += '<button type="button" class="cert-card' + hidden + '" data-lb="' + li + '" aria-haspopup="dialog" aria-label="'
+               + esc((lang === 'sk' ? 'Zobraziť certifikát: ' : 'View certificate: ') + title) + '">'
+               + '<span class="cert-thumb"><img src="' + esc(safeUrl(certThumb(c))) + '" alt="" loading="lazy" decoding="async"'
+               + (c.w && c.h ? ' width="' + c.w + '" height="' + c.h + '"' : '') + '></span>'
+               + '<span class="cert-card-body"><span class="cert-tick">&#10003;</span>'
+               + '<span class="cert-name">' + esc(title) + '</span></span></button>';
+            return;
+          }
+          if (gallery && !chipsOpen) { s += '</div><div class="cert-chips cert-chips-rest">'; chipsOpen = true; }
+          var curl = safeUrl(c.url);
+          var chipTag = curl ? 'a' : 'div';
+          var chipHref = curl ? ' href="' + esc(curl) + '" target="_blank" rel="noopener"' : '';
+          s += '<' + chipTag + ' class="cert-chip' + hidden + '"' + chipHref + '><span class="cert-tick">&#10003;</span>'
+             + '<span class="cert-name">' + esc(title) + (curl ? ' &#8599;' : '') + '</span></' + chipTag + '>';
+        });
+        if (g.items.length > preview) {
+          var more = g.items.length - preview;
+          s += '<button type="button" class="cert-more" data-more="' + more + '">'
+             + (lang === 'sk' ? 'Zobraziť ďalších ' + more : 'Show ' + more + ' more') + '</button>';
+        }
+        s += '</div></div>';
+      });
+      return s + '</div></section>';
+    }
+
+    function contactHtml(name) {
+      var cfg = (D.sections || {}).contact || {};
+      var links = D.links || [], m = D.meta || {}, f = D.footer || {};
+      var mail = '';
+      links.forEach(function (lk) { if (!mail && /^mailto:/i.test(String(lk.url || ''))) mail = safeUrl(lk.url); });
+      var s = '<section class="contact" id="kontakt"><div class="wrap">'
+            + '<h2 class="contact-title">' + esc(t(cfg.title, lang) || (lang === 'sk' ? 'Kontakt' : 'Contact')) + '</h2>';
+      if (t(cfg.lead, lang)) s += '<p class="contact-lead">' + esc(t(cfg.lead, lang)) + '</p>';
+      s += '<div class="contact-grid">';
+      links.forEach(function (lk) {
+        var url = safeUrl(lk.url);
+        s += '<a class="clink"' + linkAttrs(url) + '><span class="lk"><span class="lk-label">' + esc(t(lk.label, lang)) + '</span>'
+           + '<span class="lk-val">' + esc(linkValue(lk.url)) + '</span></span><span class="arr" aria-hidden="true">&#8599;</span></a>';
+      });
+      s += '</div><div class="contact-cta">';
+      if (mail) s += '<a class="btn btn-main" href="' + esc(mail) + '">' + (lang === 'sk' ? 'Napísať e-mail' : 'Write an email') + ' <span class="arr" aria-hidden="true">&#8594;</span></a>';
+      s += cvButton('btn btn-ghost');
+      s += '</div>';
+      s += '<footer class="foot"><span>&copy; ' + new Date().getFullYear() + ' ' + name + '</span><span class="foot-right">';
+      if (f.email) s += '<a href="mailto:' + esc(f.email) + '" class="copy-email" data-email="' + esc(f.email) + '">' + esc(f.email) + '</a>';
+      s += '<button type="button" class="to-top">' + (lang === 'sk' ? 'hore' : 'top') + ' &#8593;</button>';
+      return s + '</span></footer></div></section>';
+    }
+    // „Stiahnuť CV (PDF)": hotový súbor, ak je zadaný; inak sa vytlačí táto stránka (print štýl z nej spraví životopis)
+    function cvButton(cls) {
+      var m = D.meta || {};
+      var txt = (lang === 'sk' ? 'Stiahnuť CV (PDF)' : 'Download CV (PDF)') + ' <span aria-hidden="true">&#8595;</span>';
+      if (m.cvFile && !/tvoje-domena/.test(m.cvFile)) return '<a class="' + cls + '" href="' + esc(safeUrl(m.cvFile)) + '" target="_blank" rel="noopener">' + txt + '</a>';
+      return '<button type="button" class="' + cls + ' print-cv">' + txt + '</button>';
+    }
+
+    // celý obsah stránky ako text (používa ho render() aj _nastroje/predrender.js)
+    function buildHtml() {
+      var m = D.meta || {}, h = D.hero || {}, sec = D.sections || {};
+      var name = esc(m.name || 'Tvoje meno');
+      var bio = t(h.bio, lang), cut = bio.search(/[.!?]\s/);
+      var lead = cut > 0 ? bio.slice(0, cut + 1) : bio, rest = cut > 0 ? bio.slice(cut + 2) : '';
+      var links = D.links || [];
+      var html = '';
+
+      // identita len do tlače (na obrazovke ju nesie lišta a úvod)
+      html += '<div class="print-id wrap"><div class="p-name">' + name + '</div>'
+            + '<div class="p-role">' + [t(h.role, lang), t(m.location, lang), t(m.birth, lang) ? (lang === 'sk' ? 'nar. ' : 'b. ') + t(m.birth, lang) : ''].filter(Boolean).map(esc).join(' · ') + '</div>'
+            + '<div class="p-contacts">' + links.map(function (lk) { return '<span>' + esc(linkValue(lk.url)) + '</span>'; }).join('')
+            + (getSiteUrl() ? '<span>' + esc(getSiteUrl().replace(/^https?:\/\//i, '')) + '</span>' : '') + '</div></div>';
+
+      // ---- úvod
+      html += '<header class="hero"><div class="hero-in wrap"><div class="hero-text">';
+      if (t(h.status, lang)) html += '<div class="status"><span class="dot ' + (h.available ? 'on' : '') + '"></span><span>' + esc(t(h.status, lang)) + '</span></div>';
+      html += '<h1 class="headline">' + (t(h.headline, lang) ? markText(t(h.headline, lang)) : name) + '</h1>';
+      if (lead) html += '<p class="hero-sub">' + esc(lead) + '</p>';
+      html += '<div class="hero-cta"><a class="btn btn-main" href="#kontakt">' + (lang === 'sk' ? 'Napíšte mi' : 'Get in touch') + ' <span class="arr" aria-hidden="true">&#8594;</span></a>'
+            + '<a class="btn btn-ghost" href="#section-businesses">' + (lang === 'sk' ? 'Pozrieť projekty' : 'See my projects') + '</a>'
+            + cvButton('btn-link') + '</div>';
+      var facts = [];
+      if (t(h.role, lang)) facts.push('<span>' + esc(t(h.role, lang)) + '</span>');
+      if (t(m.location, lang)) facts.push('<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>' + esc(t(m.location, lang)) + '</span>');
+      if (t(m.birth, lang)) facts.push('<span>' + (lang === 'sk' ? 'nar. ' : 'b. ') + esc(t(m.birth, lang)) + '</span>');
+      if (facts.length) html += '<div class="hero-facts">' + facts.join('') + '</div>';
+      html += '</div>';
+      // tri okná so skutočnými webmi (prvé tri služby s náhľadom)
+      var shots = (D.businesses || []).filter(function (b) { return b.img; }).slice(0, 3);
+      if (shots.length === 3) {
+        html += '<div class="hero-art" aria-hidden="true">';
+        [2, 1, 0].forEach(function (i) {
+          html += '<span class="win w' + (i + 1) + '"><span class="shot-bar"><i></i><i></i><i></i></span>'
+                + '<img src="' + esc(safeUrl(shots[i].img)) + '" alt="" width="960" height="600" decoding="async"></span>';
+        });
+        html += '</div>';
+      }
+      html += '</div>' + statsHtml() + '</header>';
+
+      // ---- obsah
+      html += '<div class="wrap">';
+      if (rest) html += '<section class="about" id="o-mne"><div class="kicker">' + (lang === 'sk' ? 'O mne' : 'About me') + '</div><p class="bio-rest">' + esc(rest) + '</p></section>';
+      html += businessesHtml() + journeyHtml() + skillsHtml() + certificatesHtml();
+      html += '</div>';
+      html += contactHtml(name);
+      return html;
+    }
+
+    function navHtml() {
+      var sec = D.sections || {};
+      var items = [];
+      if ((D.businesses || []).length || (D.projects || []).length) items.push(['section-businesses', t((sec.businesses || {}).nav, lang) || t((sec.businesses || {}).label, lang)]);
+      if ((D.experience || []).length || (D.education || []).length) items.push(['section-experience', t((sec.experience || {}).journey, lang) || t((sec.experience || {}).label, lang)]);
+      if ((D.skills || []).length) items.push(['section-skills', t((sec.skills || {}).label, lang)]);
+      if ((D.certificates || []).length) items.push(['section-certificates', t((sec.certificates || {}).label, lang)]);
+      items.push(['kontakt', t((sec.contact || {}).label, lang) || (lang === 'sk' ? 'Kontakt' : 'Contact')]);
+      return items.map(function (it) {
+        return '<a href="#' + it[0] + '" data-section="' + it[0] + '">' + esc(it[1]) + '</a>';
+      }).join('');
     }
 
     function render() {
@@ -280,122 +683,19 @@
       if (m.accent)  root.setProperty('--accent', m.accent);
       if (m.accent2) root.setProperty('--accent-2', m.accent2);
       if (m.accent3) root.setProperty('--accent-3', m.accent3);
-      var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', getComputedStyle(document.body).backgroundColor || '#0a0b0d');
       document.title = t(m.title, lang) || (m.name || 'Portfólio');
       var descTxt = t(m.description, lang);
       setMeta('meta[name="description"]', descTxt);
       updateSeo(m, descTxt);
-
-      var h = D.hero || {};
-      var name = esc(m.name || 'Tvoje meno');
-      // meno rozdelíme na riadky podľa medzier (max 2 riadky pôsobia najlepšie)
-      var parts = (m.name || 'Tvoje meno').trim().split(/\s+/);
-      var nameHtml;
-      if (parts.length >= 2) {
-        var mid = Math.ceil(parts.length / 2);
-        nameHtml = esc(parts.slice(0, mid).join(' ')) + '<br><span class="hl">' + esc(parts.slice(mid).join(' ')) + '</span>';
-      } else { nameHtml = name; }
-
-      // favicon z monogramu
       updateFavicon(initials(m.name), (m.accent || '#d6ff4b'));
 
-      var html = '';
-      // ---- ľavý panel: identita, kontakty, čísla, navigácia (na mobile hlavička nad obsahom)
-      html += '<div class="layout"><aside class="side"><div class="side-inner">';
-      html += '<div class="id-row rise d1">';
-      if (m.photo) {
-        html += '<img class="avatar" src="' + esc(safeUrl(m.photo)) + '" alt="' + name + '">';
-      } else {
-        html += '<div class="monogram" aria-hidden="true">' + esc(initials(m.name)) + '</div>';
-      }
-      if (t(h.status, lang)) html += '<div class="status"><span class="dot ' + (h.available ? 'on' : '') + '"></span>'
-            + '<span>' + esc(t(h.status, lang)) + '</span></div>';
-      html += '</div>';
+      document.getElementById('app').innerHTML = buildHtml();
 
-      html += '<h1 class="name rise d2">' + nameHtml + '<span class="accent">.</span></h1>';
-      if (t(h.role, lang)) html += '<div class="role rise d3">' + esc(t(h.role, lang)) + '</div>';
-      var facts = [];
-      if (t(m.location, lang)) facts.push('<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>' + esc(t(m.location, lang)) + '</span>');
-      if (t(m.birth, lang)) facts.push('<span>' + (lang === 'sk' ? 'nar. ' : 'b. ') + esc(t(m.birth, lang)) + '</span>');
-      if (facts.length) html += '<div class="facts rise d3">' + facts.join('') + '</div>';
-
-      // odkazy
-      var links = D.links || [];
-      html += '<nav class="links rise d4">';
-      links.forEach(function (lk) {
-        var label = esc(t(lk.label, lang));
-        var url = safeUrl(lk.url);
-        var ext = isExternal(url) ? ' target="_blank" rel="noopener"' : '';
-        // v paneli ukážeme priamo adresu / číslo, nie len slovo „e-mail"
-        var val = String(lk.url || '').replace(/^mailto:/i, '').replace(/^tel:/i, '').replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
-        if (/^tel:/i.test(String(lk.url || ''))) val = val.replace(/^(\+\d{3})(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4');
-        html += '<a href="' + esc(url) + '"' + ext + '><span class="lk"><span class="lk-label">' + label + '</span>'
-              + '<span class="lk-val">' + esc(val) + '</span></span></a>';
-      });
-      if (m.cvFile && !/tvoje-domena/.test(m.cvFile)) {
-        html += '<a class="cv" href="' + esc(safeUrl(m.cvFile)) + '" target="_blank" rel="noopener">'
-              + (lang === 'sk' ? 'Stiahnuť CV (PDF)' : 'Download CV (PDF)') + ' &#8595;</a>';
-      } else {
-        // bez nahratého PDF vytlačíme túto stránku — print štýl z nej spraví hotový dokument
-        html += '<button type="button" class="cv print-cv">'
-              + (lang === 'sk' ? 'Stiahnuť CV (PDF)' : 'Download CV (PDF)') + ' &#8595;</button>';
-      }
-      html += '</nav>';
-
-      // highlights / štatistiky z dát
-      html += renderStats();
-
-      html += renderJumpNav();
-
-      html += '</div></aside>';
-
-      // ---- pravý stĺpec: úvod (prvá veta bio veľkým písmom, zvyšok pod ňou) + sekcie
-      html += '<div class="main">';
-      if (t(h.bio, lang)) {
-        var bio = t(h.bio, lang), cut = bio.search(/[.!?]\s/);
-        var lead = cut > 0 ? bio.slice(0, cut + 1) : bio, rest = cut > 0 ? bio.slice(cut + 2) : '';
-        html += '<header class="intro rise d2"><div class="kicker">' + (lang === 'sk' ? 'O mne' : 'About me') + '</div>'
-              + '<p class="bio split">' + splitWords(lead) + '</p>'
-              + (rest ? '<p class="bio-rest">' + esc(rest) + '</p>' : '') + '</header>';
-      }
-
-      // sekcie podľa poradia
-      var sec = D.sections || {};
-      var order = (sec.order || ['experience', 'projects', 'skills', 'education', 'certificates', 'interests']);
-      var num = 0;
-      order.forEach(function (key) {
-        var cfg = sec[key];
-        if (!cfg || cfg.show === false) return;
-        var items = D[key] || [];
-        if (!items.length) return;
-        num++;
-        var n = (num < 10 ? '0' : '') + num;
-        html += '<section class="reveal" id="section-' + esc(key) + '"><div class="sec-head"><span class="sec-num">' + n + '</span>'
-              + '<span class="sec-title split">' + splitWords(t(cfg.label, lang)) + '</span>'
-              + '<span class="sec-count">' + items.length + '</span></div>';
-        html += renderSection(key, items);
-        // voliteľný odkaz pod sekciou (napr. "Pozrieť všetky projekty")
-        if (cfg.more && cfg.more.url) {
-          html += '<a class="all-projects" href="' + esc(safeUrl(cfg.more.url)) + '">'
-                + esc(t(cfg.more.label, lang))
-                + (cfg.more.count ? '<span class="n">' + esc(String(cfg.more.count)) + '</span>' : '')
-                + ' &#8594;</a>';
-        }
-        html += '</section>';
-      });
-
-      // pätička
-      var f = D.footer || {};
-      html += '<footer class="reveal"><span>&copy; ' + new Date().getFullYear() + ' ' + name + '</span>';
-      html += '<span style="display:inline-flex;gap:18px;align-items:center">';
-      if (f.email) html += '<a href="mailto:' + esc(f.email) + '" class="copy-email" data-email="' + esc(f.email) + '">' + esc(f.email) + '</a>';
-      html += '<button class="to-top" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">' + (lang === 'sk' ? 'hore' : 'top') + ' &#8593;</button>';
-      html += '</span></footer>';
-      html += '</div></div>';   // .main + .layout
-
-      document.getElementById('app').innerHTML = html;
-
-      // jazyk tlačidlá + html lang
+      // lišta: meno, monogram, navigácia, jazyk
+      document.getElementById('brand-name').textContent = m.name || '';
+      document.getElementById('brand-mono').textContent = initials(m.name);
+      document.getElementById('nav').innerHTML = navHtml();
+      document.getElementById('nav').setAttribute('aria-label', lang === 'sk' ? 'Sekcie' : 'Sections');
       document.documentElement.lang = lang;
       document.getElementById('btn-sk').classList.toggle('active', lang === 'sk');
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
@@ -406,199 +706,14 @@
       bindInteractions();
     }
 
-    function setMeta(sel, val, attr, id) {
-      var el = id ? document.getElementById(id) : document.querySelector(sel);
-      if (el) el.setAttribute(attr || 'content', val || '');
-    }
-
-    function renderJumpNav() {
-      var sec = D.sections || {};
-      var order = (sec.order || ['experience', 'projects', 'skills', 'education', 'certificates', 'interests']);
-      var items = [];
-      order.forEach(function (key) {
-        var cfg = sec[key];
-        if (!cfg || cfg.show === false) return;
-        var data = D[key] || [];
-        if (!data.length) return;
-        items.push('<a href="#section-' + esc(key) + '" data-section="' + esc(key) + '">' + esc(t(cfg.label, lang)) + '</a>');
-      });
-      if (items.length < 2) return '';
-      return '<nav class="jump-nav rise d5" aria-label="' + (lang === 'sk' ? 'Sekcie' : 'Sections') + '">' + items.join('') + '</nav>';
-    }
-
-    function renderStats() {
-      var cells = [];
-      var exp = (D.experience || []).length;
-      // na hlavnej je len výber projektov — počítadlo hlási skutočný počet
-      // z podstránky (sections.projects.more.count), ak je nastavený
-      var projMore = ((D.sections || {}).projects || {}).more || {};
-      var proj = projMore.count || (D.projects || []).length;
-      var certs = (D.certificates || []).length;
-      var biz = (D.businesses || []).length;
-      if (biz)  cells.push({ n: biz, label: lang === 'sk' ? 'Vlastné biznisy' : 'Own businesses' });
-      if (exp)  cells.push({ n: exp, label: lang === 'sk' ? 'Pracovné skúsenosti' : 'Work experiences' });
-      if (certs) cells.push({ n: certs, plus: true, label: lang === 'sk' ? 'Certifikátov' : 'Certificates' });
-      if (proj) cells.push({ n: proj, label: lang === 'sk' ? 'Projekty' : 'Projects' });
-      if (cells.length < 2) return '';
-      var s = '<div class="stats rise d5' + (cells.length === 4 ? ' four' : '') + '">';
-      cells.forEach(function (c) {
-        s += '<div class="stat"><div class="stat-num" data-target="' + c.n + '"><span class="stat-val">0</span>' + (c.plus ? '<span class="plus">+</span>' : '') + '</div>'
-           + '<div class="stat-label">' + esc(c.label) + '</div></div>';
-      });
-      return s + '</div>';
-    }
-
-    function renderSection(key, items) {
-      if (key === 'experience') {
-        var s = '<div class="timeline">';
-        items.forEach(function (j) {
-          var cur = j.current ? ' is-current' : '';
-          var now = j.current ? '<span class="exp-now">' + (lang === 'sk' ? 'teraz' : 'now') + '</span>' : '';
-          s += '<article class="exp' + cur + '"><div class="exp-mark"></div><div>'
-             + '<div class="exp-when">' + esc(t(j.when, lang)) + now + '</div>'
-             + '<div class="exp-title">' + esc(t(j.title, lang)) + '</div>'
-             + '<div class="exp-company">' + esc(t(j.company, lang)) + '</div>'
-             + '<p class="exp-desc">' + esc(t(j.desc, lang)) + '</p>'
-             + '</div></article>';
-        });
-        return s + '</div>';
-      }
-      if (key === 'projects' || key === 'businesses') {
-        var s = '<div class="grid">';
-        items.forEach(function (p) {
-          var url = safeUrl(p.url);
-          var ext = isExternal(url) ? ' target="_blank" rel="noopener"' : '';
-          var tags = (p.tags || []).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
-          var tag = url ? 'a' : 'div';
-          var href = url ? ' href="' + esc(url) + '"' + ext : '';
-          var feat = p.featured ? ' featured' : '';
-          var badge = p.featured ? '<span class="project-badge">' + (lang === 'sk' ? 'Hlavný' : 'Featured') + '</span>' : '';
-          // náhľad živého webu v „okne prehliadača" (screenshot v projekty-nahlady/)
-          var shot = '';
-          if (p.img) {
-            shot = '<span class="project-shot" aria-hidden="true"><span class="shot-bar"><i></i><i></i><i></i></span>'
-               + '<span class="shot-img"><img src="' + esc(safeUrl(p.img)) + '" alt="" loading="lazy" decoding="async" width="960" height="600"></span></span>';
-          } else {
-            // projekt bez živého webu: „okno s kódom" s cestou k repozitáru na GitHube
-            var gh = /github\.com\/([^\/]+)\/([^\/?#]+)/i.exec(p.url || '');
-            if (gh) shot = codeShot(gh[1], gh[2]);
-          }
-          s += '<' + tag + ' class="project' + feat + (shot ? ' has-shot' : '') + '"' + href + '>'
-             + shot
-             + '<span class="project-body">'
-             + '<span class="project-head"><span class="project-title">' + esc(t(p.title, lang)) + '</span>'
-             + ((badge || url) ? '<span class="project-head-right">' + badge + (url ? '<span class="project-arrow">&#8599;</span>' : '') + '</span>' : '') + '</span>'
-             + '<span class="project-desc">' + esc(t(p.desc, lang)) + '</span>'
-             + (tags ? '<span class="project-tags">' + tags + '</span>' : '')
-             + '</span></' + tag + '>';
-        });
-        return s + '</div>';
-      }
-      if (key === 'skills') {
-        var s = '<div class="skill-rows">';
-        items.forEach(function (sk) {
-          s += '<div class="skill"><span class="skill-name">' + esc(t(sk.name, lang)) + '</span>'
-             + '<span class="skill-detail">' + esc(t(sk.detail, lang)) + '</span></div>';
-        });
-        return s + '</div>';
-      }
-      if (key === 'interests') {
-        var s = '<div class="interest-grid">';
-        items.forEach(function (it) {
-          s += '<div class="interest"><div class="interest-name">' + esc(t(it.name, lang)) + '</div>'
-             + (t(it.detail, lang) ? '<div class="interest-detail">' + esc(t(it.detail, lang)) + '</div>' : '')
-             + '</div>';
-        });
-        return s + '</div>';
-      }
-      if (key === 'education') {
-        var s = '<div class="edu-list">';
-        items.forEach(function (e) {
-          var cur = e.current ? ' is-current' : '';
-          var now = e.current ? (lang === 'sk' ? 'študujem' : 'studying') : '';
-          s += '<article class="edu' + cur + '">'
-             + '<div class="edu-when">' + esc(t(e.when, lang)) + '</div>'
-             + '<div class="edu-title"' + (now ? ' data-now="' + esc(now) + '"' : '') + '>' + esc(t(e.title, lang)) + '</div>'
-             + '<div class="edu-place">' + esc(t(e.place, lang)) + '</div>'
-             + (t(e.desc, lang) ? '<p class="edu-desc">' + esc(t(e.desc, lang)) + '</p>' : '')
-             + '</article>';
-        });
-        return s + '</div>';
-      }
-      if (key === 'certificates') {
-        // zoskupenie podľa vydavateľa, poradie = prvý výskyt
-        var groups = [], byIssuer = {};
-        items.forEach(function (c) {
-          var iss = t(c.issuer, lang) || (lang === 'sk' ? 'Ostatné' : 'Other');
-          if (!byIssuer[iss]) { byIssuer[iss] = { issuer: iss, whens: {}, items: [] }; groups.push(byIssuer[iss]); }
-          byIssuer[iss].items.push(c);
-          var w = t(c.when, lang); if (w) byIssuer[iss].whens[w] = true;
-        });
-        var palette = ['var(--accent-2)', 'var(--accent-3)', 'var(--accent)'];
-        var s = '';
-        lbList = [];
-        groups.forEach(function (g, gi) {
-          var col = palette[gi % palette.length];
-          var whens = Object.keys(g.whens);
-          var whenTxt = whens.length ? certRange(whens, lang) : '';
-          var word = plCert(g.items.length, lang);
-          // skupina, v ktorej má niektorý certifikát obrázok, sa kreslí ako galéria kartičiek
-          var gallery = g.items.some(function (c) { return !!c.img; });
-          var preview = gallery ? CERT_PREVIEW_IMG : CERT_PREVIEW;
-          s += '<div class="cert-group" style="--cg:' + col + '">'
-             + '<div class="cert-group-head">'
-             + '<span class="cert-issuer-dot"></span>'
-             + '<span class="cert-issuer">' + esc(g.issuer) + '</span>'
-             + '<span class="cert-badge">' + g.items.length + ' ' + word + '</span>'
-             + (whenTxt ? '<span class="cert-when">' + esc(whenTxt) + '</span>' : '')
-             + '</div><div class="cert-chips' + (gallery ? ' cert-gallery' : '') + '">';
-          // v galérii najprv kartičky s obrázkom, certifikáty bez obrázka pod nimi ako štítky
-          var list = gallery
-            ? g.items.filter(function (c) { return c.img; }).concat(g.items.filter(function (c) { return !c.img; }))
-            : g.items;
-          var chipsOpen = false;
-          list.forEach(function (c, ci) {
-            var hidden = ci >= preview ? ' is-hidden' : '';
-            var title = t(c.title, lang);
-            if (c.img) {
-              // kartička s náhľadom → klik otvorí certifikát vo veľkom (lightbox)
-              var li = lbList.length;
-              lbList.push({ c: c, issuer: g.issuer });
-              s += '<button type="button" class="cert-card' + hidden + '" data-lb="' + li + '" aria-haspopup="dialog" aria-label="'
-                 + esc((lang === 'sk' ? 'Zobraziť certifikát: ' : 'View certificate: ') + title) + '">'
-                 + '<span class="cert-thumb"><img src="' + esc(safeUrl(certThumb(c))) + '" alt="" loading="lazy" decoding="async"'
-                 + (c.w && c.h ? ' width="' + c.w + '" height="' + c.h + '"' : '') + '></span>'
-                 + '<span class="cert-card-body"><span class="cert-tick">&#10003;</span>'
-                 + '<span class="cert-name">' + esc(title) + '</span></span></button>';
-              return;
-            }
-            if (gallery && !chipsOpen) { s += '</div><div class="cert-chips cert-chips-rest">'; chipsOpen = true; }
-            var curl = safeUrl(c.url);
-            var chipTag = curl ? 'a' : 'div';
-            var chipHref = curl ? ' href="' + esc(curl) + '" target="_blank" rel="noopener"' : '';
-            s += '<' + chipTag + ' class="cert-chip' + hidden + '"' + chipHref + '><span class="cert-tick">&#10003;</span>'
-               + '<span class="cert-name">' + esc(title) + (curl ? ' &#8599;' : '') + '</span></' + chipTag + '>';
-          });
-          if (g.items.length > preview) {
-            var more = g.items.length - preview;
-            s += '<button type="button" class="cert-more" data-more="' + more + '">'
-               + (lang === 'sk' ? 'Zobraziť ďalších ' + more : 'Show ' + more + ' more') + '</button>';
-          }
-          s += '</div></div>';
-        });
-        return s;
-      }
-      return '';
-    }
-
     // favicon z monogramu + zvolenej farby
     function updateFavicon(init, accent) {
       try {
         var link = document.getElementById('favicon');
         if (!link) return;
         var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
-                + "<rect width='64' height='64' rx='14' fill='#0a0b0d'/>"
-                + "<text x='32' y='45' font-family='monospace' font-size='32' font-weight='700' fill='" + accent + "' text-anchor='middle'>" + init + "</text></svg>";
+                + "<rect width='64' height='64' rx='14' fill='#121412'/>"
+                + "<text x='32' y='44' font-family='monospace' font-size='30' font-weight='700' fill='" + accent + "' text-anchor='middle'>" + init + "</text></svg>";
         link.setAttribute('href', 'data:image/svg+xml,' + encodeURIComponent(svg));
       } catch (e) {}
     }
@@ -613,60 +728,37 @@
       if (io) io.disconnect();
       io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, { threshold: 0.12 });
-      document.querySelectorAll('.reveal').forEach(function (el) {
-        // položkám v sekcii dáme poradie, aby po odhalení prilietali jedna po druhej
-        var kids = el.querySelectorAll('.exp, .project, .skill, .edu, .cert-group, .interest');
-        Array.prototype.forEach.call(kids, function (k, i) {
-          k.classList.add('r-item');
-          k.style.setProperty('--i', i);
-        });
-        io.observe(el);
-      });
+      }, { threshold: 0.04, rootMargin: '0px 0px -6% 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
     }
 
+    // v lište svieti sekcia, ktorá je práve na obrazovke
     function observeScrollSpy() {
       if (spyIO) spyIO.disconnect();
-      var links = document.querySelectorAll('.jump-nav a[data-section]');
+      var links = document.querySelectorAll('#nav a[data-section]');
       if (!links.length || !window.IntersectionObserver) return;
-      var map = {};
-      links.forEach(function (a) { map[a.getAttribute('data-section')] = a; });
+      var map = {}, ids = [];
+      links.forEach(function (a) { var id = a.getAttribute('data-section'); map[id] = a; ids.push(id); });
       var visible = {};
       spyIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
         var activeId = null;
-        document.querySelectorAll('section[id^="section-"]').forEach(function (sec) {
-          if (visible[sec.id]) activeId = sec.id;
-        });
-        links.forEach(function (a) { a.classList.remove('is-active'); });
-        if (activeId) {
-          var key = activeId.replace('section-', '');
-          if (map[key]) map[key].classList.add('is-active');
-        }
+        ids.forEach(function (id) { if (visible[id]) activeId = id; });
+        links.forEach(function (a) { a.classList.remove('is-active'); a.removeAttribute('aria-current'); });
+        if (activeId && map[activeId]) { map[activeId].classList.add('is-active'); map[activeId].setAttribute('aria-current', 'true'); }
       }, { rootMargin: '-42% 0px -48% 0px', threshold: 0 });
-      document.querySelectorAll('section[id^="section-"]').forEach(function (s) { spyIO.observe(s); });
+      ids.forEach(function (id) { var el = document.getElementById(id); if (el) spyIO.observe(el); });
     }
 
+    // čísla v úvode sa pri prvom zobrazení dopočítajú od nuly (bez „obmedziť pohyb")
     function observeStats() {
       if (statsIO) statsIO.disconnect();
       var box = document.querySelector('.stats');
-      if (!box || !window.IntersectionObserver) {
-        document.querySelectorAll('.stat-val').forEach(function (el) {
-          var n = el.parentElement && el.parentElement.getAttribute('data-target');
-          if (n) el.textContent = n;
-        });
-        return;
-      }
+      if (!box || !window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       statsIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           if (!e.isIntersecting) return;
           statsIO.unobserve(e.target);
-          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            e.target.querySelectorAll('.stat-val').forEach(function (el) {
-              el.textContent = el.parentElement.getAttribute('data-target') || '0';
-            });
-            return;
-          }
           e.target.querySelectorAll('.stat-num').forEach(function (num) {
             var target = parseInt(num.getAttribute('data-target') || '0', 10);
             var val = num.querySelector('.stat-val');
@@ -675,7 +767,7 @@
             function tick(now) {
               var p = Math.min(1, (now - t0) / 700);
               val.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
-              if (p < 1) requestAnimationFrame(tick);
+              if (p < 1) requestAnimationFrame(tick); else val.textContent = String(target);
             }
             requestAnimationFrame(tick);
           });
@@ -688,9 +780,13 @@
     function onScroll() {
       var st = document.documentElement.scrollTop || document.body.scrollTop;
       var fab = document.getElementById('fab-top');
-      if (fab) fab.classList.toggle('show', st > 420);
+      if (fab) fab.classList.toggle('show', st > 620);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
+    function scrollTop() {
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    }
 
     /* ---- prehliadač certifikátov (lightbox) --------------------------------
        Kostra je natvrdo v <body> (#lb) mimo #app, takže prežije render()
@@ -819,7 +915,8 @@
         };
       });
       var fab = document.getElementById('fab-top');
-      if (fab) fab.onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      if (fab) fab.onclick = scrollTop;
+      document.querySelectorAll('.to-top').forEach(function (b) { b.onclick = scrollTop; });
 
       // "Stiahnuť CV (PDF)" bez nahratého súboru = tlač stránky do PDF
       document.querySelectorAll('.print-cv').forEach(function (btn) {
@@ -854,8 +951,6 @@
       function apply() {
         root.setAttribute('data-theme', next);
         try { localStorage.setItem('cv_theme', next); } catch (e) {}
-        var tc = document.querySelector('meta[name="theme-color"]');
-        if (tc) tc.setAttribute('content', next === 'dark' ? '#0e0e0c' : '#f3f0e8');
       }
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!document.startViewTransition || reduce) { apply(); return; }
@@ -882,6 +977,7 @@
     document.addEventListener('keydown', function (e) {
       if (lbIndex >= 0) { lbKey(e); return; }
       if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === 'e' || e.key === 'E') setLang('en');
       if (e.key === 's' || e.key === 'S') setLang('sk');
     });
@@ -891,36 +987,32 @@
       var saved = null;
       try { saved = localStorage.getItem('lang') || sessionStorage.getItem('lang'); } catch (e) {}
       if (saved === 'en' || saved === 'sk') lang = saved;
-      // záchytka: akákoľvek chyba pri štarte sa zobrazí na stránke, nikdy nie čierna obrazovka
+      // záchytka: akákoľvek chyba pri štarte sa zobrazí na stránke, nikdy nie prázdna obrazovka
       try {
         if (!window.CV_DATA) throw new Error('content.js sa nenačítal — musí byť v rovnakom priečinku ako index.html');
         render();
         lbInit();
       } catch (err) {
         document.getElementById('app').innerHTML =
-          '<div style="padding:80px 0;color:#f4f5f7;font:16px/1.6 sans-serif">'
-          + '<strong style="color:#ff9d54">Obsah sa nepodarilo načítať.</strong><br><br>'
-          + '<code style="color:#a7abb5;font-size:14px">' + esc(String(err && err.message ? err.message : err)) + '</code></div>';
+          '<div class="wrap" style="padding:80px 28px;font:16px/1.6 sans-serif">'
+          + '<strong>Obsah sa nepodarilo načítať.</strong><br><br>'
+          + '<code style="font-size:14px">' + esc(String(err && err.message ? err.message : err)) + '</code></div>';
         return;
       }
       onScroll();
       // nábehové animácie spustíme hneď po prvom vykreslení — nečakáme na 'load'
-      // (pomalé Google Fonts by inak držali stránku neviditeľnú)
       function markLoaded() { document.body.classList.add('loaded'); }
       if (window.requestAnimationFrame) {
         requestAnimationFrame(function () { requestAnimationFrame(markLoaded); });
       } else {
         markLoaded();
       }
-      // poistka pre každý prípad
       setTimeout(markLoaded, 400);
-      // núdzová poistka: ak je po 1.4 s niečo vo viewporte stále neviditeľné
-      // (zaseknuté animácie, starý prehliadač...), zobraz všetko natvrdo
+      // núdzová poistka: ak je po 1,4 s niečo na obrazovke stále neviditeľné
+      // (zaseknuté animácie, starý prehliadač…), zobraz všetko natvrdo
       setTimeout(function () {
         var stuck = false;
-        // kontrolujeme aj položky vnútri sekcií (.r-item) — sekcia môže byť
-        // odhalená, ale jej obsah zaseknutý na opacity 0
-        document.querySelectorAll('.rise, .reveal, .r-item').forEach(function (el) {
+        document.querySelectorAll('.reveal, .hero .win').forEach(function (el) {
           var r = el.getBoundingClientRect();
           var inView = r.top < window.innerHeight && r.bottom > 0;
           if (inView && getComputedStyle(el).opacity === '0') stuck = true;

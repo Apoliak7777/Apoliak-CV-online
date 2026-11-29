@@ -19,12 +19,14 @@ window.CV_DATA = {
     locality: "Nová Dedinka",     // obec pre JSON-LD (schema.org PostalAddress)
     birth: { sk: "25. 8. 2008", en: "25 Aug 2008" },
     birthISO: "2008-08-25",       // strojovo čitateľný dátum pre JSON-LD
-    title: { sk: "Alex Poliak — Portfólio", en: "Alex Poliak — Portfolio" },
+    title: { sk: "Alex Poliak — weby, AI a programy pre malé firmy", en: "Alex Poliak — websites, AI and software for small businesses" },
     description: { sk: "Študent elektrotechniky, ktorý popri škole podniká pod značkou Apoliak: weby na mieru pre malé firmy, AI školenia, programy na opakovanú prácu a osobný AI asistent Jarvis.", en: "Electrical engineering student running a business under the Apoliak brand alongside school: custom websites for small businesses, AI training, programs for repetitive work and Jarvis, a personal AI assistant." }
   },
 
   hero: {
     available: true,
+    /* veľká veta v úvode stránky; časť v [hranatých zátvorkách] dostane zvýrazňovač */
+    headline: { sk: "Som Alex. Robím [weby, AI a programy] pre malé firmy.", en: "I'm Alex. I build [websites, AI and software] for small businesses." },
     status: { sk: "podnikám a beriem nové zákazky", en: "running my own business, open to new projects" },
     role: { sk: "Študent elektrotechniky • Web, AI & Odoo", en: "Electrical Engineering Student • Web, AI & Odoo" },
     bio: { sk: "Študujem elektrotechniku a popri škole podnikám pod značkou Apoliak. Robím weby na mieru pre malé firmy, učím firmy pracovať s AI, píšem programy na prácu, ktorú ľudia robia stále dookola, a vyvíjam osobného AI asistenta Jarvis. Vo firme 4B2B advisory mám na starosti administratívu, Odoo a IT. Rád tvorím webové projekty a testujem nové AI modely.", en: "I study electrical engineering and run my own business under the Apoliak brand alongside school. I build custom websites for small businesses, teach companies to work with AI, write programs for the work people keep repeating and develop Jarvis, a personal AI assistant. At 4B2B advisory I look after administration, Odoo and IT. I enjoy building web projects and testing new AI models." }
@@ -38,52 +40,71 @@ window.CV_DATA = {
 
   sections: {
     order: ["businesses", "experience", "projects", "skills", "education", "certificates", "interests"],
-    businesses:   { show: true, label: { sk: "Moje biznisy", en: "My businesses" } },
-    experience:   { show: true, label: { sk: "Skúsenosti", en: "Experience" } },
-    projects:     { show: true, label: { sk: "Projekty", en: "Projects" },
+    businesses:   { show: true, label: { sk: "Biznisy a projekty", en: "Businesses & projects" },
+                    nav: { sk: "Projekty", en: "Projects" },
+                    lead: { sk: "Všetko, čo som postavil a prevádzkujem pod značkou Apoliak. Každý riadok vedie na živý web.", en: "Everything I have built and run under the Apoliak brand. Every row leads to a live site." },
+                    servicesLabel: { sk: "Ďalšie služby", en: "More services" },
+                    /* skupiny služieb — poradie tu = poradie na stránke; služba sa zaradí poľom cat */
+                    groups: [
+                      { key: "web",  label: { sk: "Weby a viditeľnosť", en: "Websites & visibility" } },
+                      { key: "ai",   label: { sk: "AI pre firmy", en: "AI for businesses" } },
+                      { key: "soft", label: { sk: "Programy a výroba na mieru", en: "Custom software & making" } }
+                    ] },
+    experience:   { show: true, label: { sk: "Skúsenosti", en: "Experience" },
+                    /* skúsenosti a vzdelanie sú na stránke spolu ako jedna časová os */
+                    journey: { sk: "Cesta", en: "Journey" },
+                    journeyLead: { sk: "Práca, škola a certifikáty rok po roku.", en: "Work, school and certificates, year by year." } },
+    projects:     { show: true, label: { sk: "Vlastné projekty", en: "Own projects" },
                     /* odkaz pod sekciou na podstránku so všetkými projektami */
                     more: { url: "projekty.html", count: 8,
                             label: { sk: "Pozrieť všetky projekty", en: "See all projects" } } },
     skills:       { show: true, label: { sk: "Schopnosti", en: "Skills" } },
     education:    { show: true, label: { sk: "Vzdelanie", en: "Education" } },
     certificates: { show: true, label: { sk: "Certifikáty", en: "Certificates" } },
-    interests:    { show: true, label: { sk: "Záujmy", en: "Interests" } }
+    interests:    { show: true, label: { sk: "Záujmy", en: "Interests" } },
+    contact:      { label: { sk: "Kontakt", en: "Contact" },
+                    title: { sk: "Napíšte mi.", en: "Get in touch." },
+                    lead: { sk: "Potrebujete web, nastaviť AI alebo program na mieru? Napíšte mi alebo zavolajte.", en: "Need a website, an AI setup or custom software? Write to me or give me a call." } }
   },
 
   experience: [
     {
-      current: true,
+      current: true, year: 2026, kind: { sk: "podnikanie", en: "business" },
       when: { sk: "2026 — teraz", en: "2026 — present" },
       title: { sk: "Vlastné podnikanie", en: "Own business" },
       company: { sk: "Apoliak — weby, AI a online služby pre firmy", en: "Apoliak — websites, AI and online services for businesses" },
-      desc: { sk: "Pod vlastnou značkou prevádzkujem desať online služieb: od webov na mieru pre malé firmy cez AI školenia a e-faktúry až po osobného AI asistenta Jarvis. Služby navrhujem, staviam a prevádzkujem sám.", en: "Under my own brand I run ten online services: from custom websites for small businesses through AI training and e-invoicing to Jarvis, a personal AI assistant. I design, build and run them myself." }
+      desc: { sk: "Pod vlastnou značkou prevádzkujem jedenásť online služieb: od webov na mieru pre malé firmy cez AI školenia a e-faktúry až po osobného AI asistenta Jarvis. Služby navrhujem, staviam a prevádzkujem sám.", en: "Under my own brand I run eleven online services: from custom websites for small businesses through AI training and e-invoicing to Jarvis, a personal AI assistant. I design, build and run them myself." }
     },
     {
-      current: true,
+      current: true, year: 2026,
       when: { sk: "2026 — teraz", en: "2026 — present" },
       title: { sk: "Administratíva, Odoo a IT", en: "Administration, Odoo & IT" },
       company: { sk: "4B2B advisory s. r. o., Bratislava", en: "4B2B advisory s. r. o., Bratislava" },
       desc: { sk: "Administratívna agenda firmy, práca v ERP systéme Odoo a IT úlohy.", en: "Company administration, work in the Odoo ERP system and IT tasks." }
     },
     {
+      year: 2026,
       when: { sk: "Január – Júl 2026", en: "January – July 2026" },
       title: { sk: "Zamestnanec", en: "Employee" },
       company: { sk: "Cinema City Slovakia — Eurovea, Bratislava", en: "Cinema City Slovakia — Eurovea, Bratislava" },
       desc: { sk: "Zákaznícky servis, predaj lístkov a starostlivosť o návštevníkov. Rozvinul som komunikačné a organizačné zručnosti v rýchlom prostredí.", en: "Customer service, ticket sales and guest care. Developed communication and organizational skills in a fast-paced environment." }
     },
     {
+      year: 2026,
       when: { sk: "Máj – Jún 2026", en: "May – June 2026" },
       title: { sk: "Erazmus stáž — Servisný technik", en: "Erasmus Internship — Service Technician" },
       company: { sk: "Penax — Petr Sýba s.r.o., Teplice-Kladruby, Česko", en: "Penax — Petr Sýba s.r.o., Teplice-Kladruby, Czech Republic" },
       desc: { sk: "Praktická stáž v servise. Získavanie skúseností s technickou prácou, náradím a riešením problémov.", en: "Practical service internship. Gaining hands-on experience with technical work, tools and problem solving." }
     },
     {
+      year: 2025,
       when: { sk: "November 2025", en: "November 2025" },
       title: { sk: "Web Developer (projektová spolupráca)", en: "Web Developer (project collaboration)" },
       company: { sk: "wireadvise, Miami, USA", en: "wireadvise, Miami, USA" },
       desc: { sk: "Kompletný vývoj a realizácia webovej stránky na mieru. Zabezpečenie technickej správy a pravidelnej údržby firemných webových portálov, optimalizácia výkonu a používateľského prostredia pre vyššiu stabilitu webu.", en: "Full custom website development and deployment. Technical maintenance and regular updates of company web portals, performance and UX optimization for better site stability." }
     },
     {
+      year: 2024,
       when: { sk: "November 2024 – November 2025", en: "November 2024 – November 2025" },
       title: { sk: "Zamestnanec", en: "Crew Member" },
       company: { sk: "McDonald's — DH Gastronomy s. r. o., Bratislava", en: "McDonald's — DH Gastronomy s. r. o., Bratislava" },
@@ -91,26 +112,29 @@ window.CV_DATA = {
     }
   ],
 
-  /* Moje biznisy — vlastné služby pod značkou Apoliak, všetky bežia naživo.
-     Vykresľujú sa rovnako ako projekty (img = náhľad webu v projekty-nahlady/). */
+  /* Biznisy — vlastné služby pod značkou Apoliak, všetky bežia naživo.
+     featured = veľká karta hore; ostatné sú riadky v skupine podľa poľa cat
+     (skupiny: sections.businesses.groups). img = náhľad webu v projekty-nahlady/.
+     Názov píš ako „Meno — čo to je“: časť za pomlčkou sa v riadku ukáže ako popisok. */
   businesses: [
     {
-      featured: true,
-      title: { sk: "apoliak.online — weby na mieru", en: "apoliak.online — Custom Websites" },
-      desc: { sk: "Moja hlavná služba: weby pre reštaurácie, salóny, autoservisy, ambulancie a remeselníkov. Na webe je 44 živých ukážok na preklikanie a celý je v 7 jazykoch.", en: "My main service: websites for restaurants, salons, car services, clinics and tradespeople. The site has 44 live demos to click through and runs in 7 languages." },
+      featured: true, cat: "web",
+      title: { sk: "apoliak.online — weby a e-shopy na mieru", en: "apoliak.online — Custom Websites & E-shops" },
+      desc: { sk: "Moja hlavná služba: weby a e-shopy pre reštaurácie, salóny, autoservisy, ambulancie a remeselníkov. Na webe je 63 živých ukážok na preklikanie a celý je v 9 jazykoch.", en: "My main service: websites and e-shops for restaurants, salons, car services, clinics and tradespeople. The site has 63 live demos to click through and runs in 9 languages." },
       url: "https://apoliak.online/",
       img: "projekty-nahlady/apoliak-online.webp",
-      tags: ["Weby", "44 ukážok", "7 jazykov", "Vlastná doména"]
+      tags: ["Weby a e-shopy", "63 ukážok", "9 jazykov", "Vlastná doména"]
     },
     {
-      featured: true,
+      featured: true, cat: "ai",
       title: { sk: "Jarvis — osobný AI asistent", en: "Jarvis — Personal AI Assistant" },
       desc: { sk: "Môj vlastný program: ChatGPT, Claude a Gemini v jednom okne, pošta s návrhmi odpovedí, klienti, úlohy, hlas a vyše 70 appiek. Predáva sa ako predplatné.", en: "My own program: ChatGPT, Claude and Gemini in one window, email with suggested replies, clients, tasks, voice and over 70 apps. Sold as a subscription." },
-      url: "https://jarvis.apoliak.online/",
+      url: "https://jarvis.apoliak.sk/",
       img: "projekty-nahlady/jarvis.webp",
       tags: ["Windows", "AI", "70+ appiek", "Predplatné"]
     },
     {
+      cat: "ai",
       title: { sk: "AI Učenie — školenia práce s AI", en: "AI Učenie — AI Training" },
       desc: { sk: "Online školenie pre malé firmy a živnostníkov: ako pracovať s ChatGPT a Claude na vlastných mailoch, ponukách a tabuľkách, jeden na jedného.", en: "Online training for small businesses and sole traders: working with ChatGPT and Claude on their own emails, quotes and spreadsheets, one to one." },
       url: "https://aiucenie.online/",
@@ -118,6 +142,15 @@ window.CV_DATA = {
       tags: ["AI", "Školenia", "Online"]
     },
     {
+      cat: "ai",
+      title: { sk: "Nastavenie AI pre firmu — ChatGPT a Claude napojené na prácu", en: "AI Setup for Businesses — ChatGPT and Claude Connected to Your Work" },
+      desc: { sk: "Firme nastavím ChatGPT alebo Claude tak, aby poznal jej ceny, služby a tón a videl do mailu, kalendára a dokumentov. Odpovede a ponuky potom pripraví AI, človek ich len skontroluje a odošle.", en: "I set up ChatGPT or Claude for a company so it knows its prices, services and tone and can see its email, calendar and documents. AI then drafts the replies and quotes; a person just checks and sends them." },
+      url: "https://aiucenie.online/nastavenie-ai/",
+      img: "projekty-nahlady/nastavenie-ai.webp",
+      tags: ["AI", "Nastavenie na mieru", "Pre firmy"]
+    },
+    {
+      cat: "soft",
       title: { sk: "Rutino — programy na opakovanú prácu", en: "Rutino — Programs for Repetitive Work" },
       desc: { sk: "Napíšem firme program na prácu, ktorú robí stále dookola: cenové ponuky, faktúry z PDF či zákazky v Exceli. Program aj zdrojový kód potom patria firme.", en: "I write a company a program for the work it keeps repeating: quotes, invoices from PDF or orders in Excel. The program and its source code then belong to the company." },
       url: "https://rutino.online/",
@@ -125,6 +158,7 @@ window.CV_DATA = {
       tags: ["Automatizácie", "Na mieru"]
     },
     {
+      cat: "soft",
       title: { sk: "Revízor — e-faktúry od roku 2027", en: "Revízor — E-invoices from 2027" },
       desc: { sk: "Od 1. 1. 2027 budú firmám chodiť faktúry ako XML. Revízor z nich spraví normálnu faktúru a skontroluje ich podľa 1 144 pravidiel, bez internetu.", en: "From 1 January 2027 companies will receive invoices as XML. Revízor turns them into a normal invoice and checks them against 1,144 rules, offline." },
       url: "https://efaktury.apoliak.sk/",
@@ -132,6 +166,7 @@ window.CV_DATA = {
       tags: ["E-faktúry", "Peppol", "Offline"]
     },
     {
+      cat: "web",
       title: { sk: "Okejo — STK pre e-shopy", en: "Okejo — E-shop Check-up" },
       desc: { sk: "Prejdem e-shop ako zákazník, skontrolujem nákup, rýchlosť a povinnosti zo zákona o ochrane spotrebiteľa a doplním funkciu na odstúpenie od zmluvy.", en: "I go through an e-shop as a customer, check the checkout, speed and consumer-protection duties, and add the withdraw-from-contract function." },
       url: "https://okejo.online/",
@@ -139,6 +174,7 @@ window.CV_DATA = {
       tags: ["E-shopy", "Kontrola"]
     },
     {
+      cat: "web",
       title: { sk: "ťukni — NFC tabuľky na Google recenzie", en: "ťukni — NFC Cards for Google Reviews" },
       desc: { sk: "Tabuľka na pult: zákazník k nej priloží mobil a hneď sa mu otvorí hodnotenie firmy na Googli. Tabuľku prepojím s profilom firmy a osobne namontujem.", en: "A card for the counter: a customer taps it with their phone and the company's Google review page opens straight away. I link it to the company profile and mount it in person." },
       url: "https://tukni.online/",
@@ -146,6 +182,7 @@ window.CV_DATA = {
       tags: ["NFC", "Google recenzie"]
     },
     {
+      cat: "web",
       title: { sk: "Apoliak Mapy — profily na Google Mapách", en: "Apoliak Mapy — Google Maps Profiles" },
       desc: { sk: "Nastavím a udržiavam profil podniku na Google Mapách: otváracie hodiny, fotky, príspevky a odpovede na recenzie.", en: "I set up and look after a business profile on Google Maps: opening hours, photos, posts and replies to reviews." },
       url: "https://mapy.apoliak.sk/",
@@ -153,6 +190,7 @@ window.CV_DATA = {
       tags: ["Google Mapy", "Lokálne firmy"]
     },
     {
+      cat: "soft",
       title: { sk: "Apoliak 3D — 3D tlač na zákazku", en: "Apoliak 3D — 3D Printing to Order" },
       desc: { sk: "Náhradné diely, držiaky, kryty a prototypy pre firmy z materiálov PLA a PETG, do veľkosti 30 × 30 × 30 cm.", en: "Spare parts, holders, covers and prototypes for businesses in PLA and PETG, up to 30 × 30 × 30 cm." },
       url: "https://3d.apoliak.sk/",
@@ -160,6 +198,7 @@ window.CV_DATA = {
       tags: ["3D tlač", "PLA", "PETG"]
     },
     {
+      cat: "soft",
       title: { sk: "Chyby na skúšku — tréning na príjem objednávok", en: "Chyby na skúšku — Order-desk Training" },
       desc: { sk: "Krátky tréning v prehliadači, na ktorom sa nový človek na príjme objednávok naučí chyby, ktoré sa vo firme opakujú, skôr než ich spraví u zákazníka.", en: "A short in-browser training where a new order-desk employee learns the mistakes a company keeps repeating before making them with a real customer." },
       url: "https://chybynaskusku.online/",
@@ -192,6 +231,26 @@ window.CV_DATA = {
       tags: ["Vanilla JS", "API", "Vlastná subdoména", "Live"]
     },
     {
+      title: { sk: "Minecraft Hosting — web hostingu serverov", en: "Minecraft Hosting — Server Hosting Website" },
+      desc: { sk: "Web pre hosting Minecraft serverov s balíčkami a cenníkom, postavený v Reacte a Vite.", en: "A Minecraft server hosting website with plans and pricing, built with React and Vite." },
+      url: "https://apoliak7777.github.io/Hosting_Website/",
+      img: "projekty-nahlady/minecraft-hosting.webp",
+      tags: ["React", "Vite", "JavaScript"]
+    },
+    {
+      title: { sk: "Maintenance stránka", en: "Maintenance Page" },
+      desc: { sk: "Odstávková stránka, ktorá sa dá nasadiť na web počas údržby, aby návštevník nevidel chybu servera.", en: "A maintenance page to put up while a site is down for work, so a visitor does not hit a server error." },
+      url: "https://apoliak7777.github.io/maintenance-website/",
+      img: "projekty-nahlady/maintenance.webp",
+      tags: ["HTML", "CSS", "PHP"]
+    },
+    {
+      title: { sk: "Navždy spolu", en: "Navždy spolu" },
+      desc: { sk: "Osobná stránka s odpočtom spoločného času a vlastnými animáciami v CSS, spravená ako darček.", en: "A personal page counting shared time with custom CSS animations, made as a gift." },
+      url: "https://apoliak7777.github.io/love-website/",
+      tags: ["CSS", "Animácie", "Osobný projekt"]
+    },
+    {
       title: { sk: "Toto portfólio (cvonline)", en: "This Portfolio (cvonline)" },
       desc: { sk: "Statické dvojjazyčné CV/portfólio bez frameworku — obsah v jednom súbore, svetlý aj tmavý režim, SEO, tlač do PDF a pripravené na bezplatný hosting.", en: "Static bilingual CV/portfolio without a framework — content in a single file, light and dark mode, SEO, print-to-PDF and ready for free hosting." },
       url: "https://github.com/Apoliak7777/Apoliak-CV-online",
@@ -211,13 +270,14 @@ window.CV_DATA = {
 
   education: [
     {
-      current: true,
+      current: true, year: 2023,
       when: { sk: "September 2023 — doteraz", en: "September 2023 — present" },
       title: { sk: "Elektrotechnika v doprave a telekomunikáciách", en: "Electrical Engineering in Transport and Telecommunications" },
       place: { sk: "Stredná priemyselná škola dopravná, Kvačalova 20, Bratislava", en: "Secondary Industrial School of Transport, Kvačalova 20, Bratislava" },
       desc: { sk: "Štúdium zamerané na elektrotechniku, telekomunikácie a technické systémy v doprave.", en: "Studies focused on electrical engineering, telecommunications and technical systems in transport." }
     },
     {
+      year: 2019,
       when: { sk: "September 2019 – September 2023", en: "September 2019 – September 2023" },
       title: { sk: "Programovací kurz – STEP IT Academy Junior", en: "Programming Course – STEP IT Academy Junior" },
       place: { sk: "IT Step Academy, Bratislava", en: "IT Step Academy, Bratislava" },

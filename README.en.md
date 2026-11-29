@@ -37,6 +37,21 @@
 
 ---
 
+## 🆕 New look (29 Nov 2026)
+
+Since 29 November 2026 this is a personal site rather than a CV with a side panel: a dark top bar and intro with one big statement, a **Businesses & projects** section (two main services as large cards, the other services in groups, own projects as rows), a **Journey** (work, school and certificates year by year), skills, the certificate gallery and contact. Typeface: IBM Plex Sans and IBM Plex Mono, served locally from `fonts/`.
+
+The description below was written for the previous look. Content still lives only in `content.js` and `projects.js`; new fields:
+
+- `hero.headline` — the big intro statement; the part in `[square brackets]` gets the highlighter,
+- `businesses[].cat` — the service group (listed in `sections.businesses.groups`), `featured: true` = large card,
+- `experience[].year` and `education[].year` — the year an entry belongs to in the Journey,
+- `sections.contact` — contact texts.
+
+The Slovak version of the content is also written statically into `index.html` (between the `APP:START` and `APP:END` markers, the head between `HEAD:START` and `HEAD:END`) so that search engines without JavaScript and link previews can read it. The page redraws it from `content.js` on load, so a visitor always sees the current content.
+
+---
+
 ## 🔎 Overview
 
 A personal portfolio and online résumé built as a single static page. All content lives in a plain JavaScript object `window.CV_DATA` inside `content.js`; `index.html` contains the complete markup, CSS and rendering JavaScript inline — it reads the data object and assembles the whole page as an HTML string at runtime.

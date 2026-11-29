@@ -37,6 +37,21 @@
 
 ---
 
+## 🆕 Nový vzhľad (29. 11. 2026)
+
+Od 29. 11. 2026 je to osobná stránka, nie životopis s bočným panelom: tmavá lišta a úvod s veľkou vetou, sekcia **Biznisy a projekty** (dve hlavné služby ako veľké karty, ostatné služby v skupinách, vlastné projekty ako riadky), **Cesta** (práca, škola a certifikáty rok po roku), schopnosti, galéria certifikátov a kontakt. Písmo IBM Plex Sans a IBM Plex Mono, lokálne vo `fonts/`.
+
+Popis nižšie vznikol pre predošlý vzhľad. Obsah sa stále mení len v `content.js` a `projects.js`; pribudli polia:
+
+- `hero.headline` — veľká veta v úvode, časť v `[hranatých zátvorkách]` dostane zvýrazňovač,
+- `businesses[].cat` — skupina služby (zoznam v `sections.businesses.groups`), `featured: true` = veľká karta,
+- `experience[].year` a `education[].year` — rok, pod ktorý záznam patrí v Ceste,
+- `sections.contact` — texty kontaktu.
+
+Slovenská podoba obsahu je v `index.html` vypísaná aj natvrdo (medzi značkami `APP:START` a `APP:END`, hlavička medzi `HEAD:START` a `HEAD:END`), aby ju videli vyhľadávače bez JavaScriptu a náhľady odkazov. Stránka si ju pri načítaní prekreslí z `content.js`, takže návštevník vidí vždy aktuálny obsah.
+
+---
+
 ## 🔎 Prehľad
 
 Osobné portfólio a online životopis ako jedna statická stránka. Všetok obsah žije v obyčajnom JavaScript objekte `window.CV_DATA` v súbore `content.js`; `index.html` obsahuje kompletné markup, CSS aj renderovací JavaScript inline — prečíta dátový objekt a za behu poskladá celú stránku ako HTML reťazec.
