@@ -336,6 +336,9 @@ window.CV_DATA = {
   ],
 
   footer: {
-    email: "alexpoliak21@gmail.com"
+    email: "alexpoliak21@gmail.com",
+    /* stránka ponúka služby, preto v pätičke odkaz na zákonné údaje o podnikateľovi (sú na hlavnom webe) */
+    legal: { label: { sk: "Údaje o podnikateľovi", en: "Business details" },
+             url: "https://apoliak.online/udaje-o-podnikatelovi.html" }
   }
 };
