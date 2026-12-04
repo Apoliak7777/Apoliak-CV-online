@@ -290,6 +290,8 @@ window.CV_DATA = {
      img = originál certifikátu (otvorí sa vo veľkom), náhľad je certifikaty/nahlady/<názov>.webp,
      w/h = rozmery náhľadu, url = overovací odkaz vydavateľa (tlačidlo „Overiť certifikát"). */
   certificates: [
+    { issuer: "NASA Space Apps Challenge", when: { sk: "November 2026", en: "November 2026" }, title: "Galactic Problem Solver", img: "certifikaty/nasa-space-apps-2026.jpg", w: 560, h: 433 },
+
     { issuer: "Anthropic", when: { sk: "Máj 2026", en: "May 2026" }, title: "Claude 101", img: "certifikaty/claude-101.jpg", w: 560, h: 424, url: "https://verify.skilljar.com/c/uq8homniz6fr" },
     { issuer: "Anthropic", when: { sk: "Máj 2026", en: "May 2026" }, title: "Claude Code 101", img: "certifikaty/claude-code-101.jpg", w: 560, h: 417 },
     { issuer: "Anthropic", when: { sk: "Máj 2026", en: "May 2026" }, title: "Claude Code in Action", img: "certifikaty/claude-code-in-action.jpg", w: 560, h: 415, url: "https://verify.skilljar.com/c/ru8sua8vsdww" },
@@ -321,6 +323,16 @@ window.CV_DATA = {
     { issuer: "Cisco Networking Academy", when: { sk: "September 2026", en: "September 2026" }, title: "JavaScript Essentials 1", img: "certifikaty/cisco-javascript-essentials-1.jpg", w: 560, h: 379, url: "https://www.netacad.com/recognitions/verify/33f5eeec-381f-4bf1-9811-77ddff47a8b6" },
     { issuer: "Cisco Networking Academy", when: { sk: "September 2026", en: "September 2026" }, title: "Python Essentials 1", img: "certifikaty/cisco-python-essentials-1.jpg", w: 560, h: 379, url: "https://www.netacad.com/recognitions/verify/1e5bf43b-4c55-4dab-a279-c980f046035e" },
     { issuer: "Cisco Networking Academy", when: { sk: "September 2026", en: "September 2026" }, title: "Creating Compelling Reports", img: "certifikaty/cisco-creating-compelling-reports.jpg", w: 560, h: 379, url: "https://www.netacad.com/recognitions/verify/db563fc7-a355-46c3-ac87-d28c928c6cbd" },
+    { issuer: "Cisco Networking Academy", when: { sk: "Október 2026", en: "October 2026" }, title: "Computer Hardware Basics", img: "certifikaty/cisco-computer-hardware-basics.jpg", w: 560, h: 379, url: "https://www.netacad.com/recognitions/verify/82aeee2e-d13f-44d9-abee-04aab89a190b" },
+    { issuer: "Cisco Networking Academy", when: { sk: "Október 2026", en: "October 2026" }, title: "Operating Systems Basics", img: "certifikaty/cisco-operating-systems-basics.jpg", w: 560, h: 379, url: "https://www.netacad.com/recognitions/verify/c1b1bde6-82c3-43b3-b863-21774d9f9b30" },
+    { issuer: "Cisco Networking Academy", when: { sk: "Október 2026", en: "October 2026" }, title: "Find Insights with AI", img: "certifikaty/cisco-find-insights-with-ai.jpg", w: 560, h: 379, url: "https://www.netacad.com/recognitions/verify/7149b19d-a098-4dc5-a728-9dc54bd8d5c3" },
+    { issuer: "Cisco Networking Academy", when: { sk: "Október 2026", en: "October 2026" }, title: "Python Essentials 2", img: "certifikaty/cisco-python-essentials-2.jpg", w: 560, h: 379, url: "https://www.netacad.com/recognitions/verify/82c5052f-22c9-46ef-8071-954e8b75ddc6" },
+    { issuer: "Cisco Networking Academy", when: { sk: "Október 2026", en: "October 2026" }, title: "IT Customer Support Basics", img: "certifikaty/cisco-it-customer-support-basics.jpg", w: 560, h: 379, url: "https://www.netacad.com/recognitions/verify/9f38c420-4735-43e4-932e-750ad5229b35" },
+    { issuer: "Cisco Networking Academy", when: { sk: "Október 2026", en: "October 2026" }, title: "Endpoint Security", img: "certifikaty/cisco-endpoint-security.jpg", w: 560, h: 379, url: "https://www.netacad.com/recognitions/verify/980066bf-8269-462c-88e9-0007161e1335" },
+    { issuer: "Cisco Networking Academy", when: { sk: "Október 2026", en: "October 2026" }, title: "Prompt Like an Engineer", img: "certifikaty/cisco-prompt-like-an-engineer.jpg", w: 560, h: 379, url: "https://www.netacad.com/recognitions/verify/e7e13a40-869a-48e8-bf7e-b3bab8505cd3" },
+    { issuer: "Cisco Networking Academy", when: { sk: "Október 2026", en: "October 2026" }, title: "Digital Safety and Security Awareness", img: "certifikaty/cisco-digital-safety-security-awareness.jpg", w: 560, h: 379, url: "https://www.netacad.com/recognitions/verify/8e7f12d8-9a4c-420d-b33a-688537a06238" },
+    { issuer: "Cisco Networking Academy", when: { sk: "November 2026", en: "November 2026" }, title: "Ethical Hacker", img: "certifikaty/cisco-ethical-hacker.jpg", w: 560, h: 379, url: "https://www.netacad.com/recognitions/verify/99ce1649-5048-44c9-94ec-763dcee6133e" },
+    { issuer: "Cisco Networking Academy", when: { sk: "November 2026", en: "November 2026" }, title: "Data Science Essentials with Python", img: "certifikaty/cisco-data-science-essentials-python.jpg", w: 560, h: 379, url: "https://www.netacad.com/recognitions/verify/dec79e7b-9bbb-476c-a8a9-bc671a6d8204" },
 
     { issuer: "Odoo S.A.", when: { sk: "September 2026", en: "September 2026" }, title: "Odoo Functional Certification - Sample", img: "certifikaty/odoo-functional-certification-sample.jpg", w: 560, h: 396 },
 
