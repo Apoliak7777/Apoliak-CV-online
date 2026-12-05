@@ -253,7 +253,7 @@ window.CV_DATA = {
     },
     {
       title: { sk: "Toto portfólio (cvonline)", en: "This Portfolio (cvonline)" },
-      desc: { sk: "Statické dvojjazyčné CV/portfólio bez frameworku — obsah v jednom súbore, svetlý aj tmavý režim, SEO, tlač do PDF a pripravené na bezplatný hosting.", en: "Static bilingual CV/portfolio without a framework — content in a single file, light and dark mode, SEO, print-to-PDF and ready for free hosting." },
+      desc: { sk: "Statické CV/portfólio v 21 jazykoch bez frameworku — obsah v jednom súbore, jazyk podľa krajiny návštevníka, svetlý aj tmavý režim, SEO, tlač do PDF a pripravené na bezplatný hosting.", en: "Static CV/portfolio in 21 languages without a framework — content in a single file, language chosen by the visitor's country, light and dark mode, SEO, print-to-PDF and ready for free hosting." },
       url: "https://github.com/Apoliak7777/Apoliak-CV-online",
       img: "projekty-nahlady/cv-online.webp",
       tags: ["HTML", "CSS", "JavaScript", "Open Source"]

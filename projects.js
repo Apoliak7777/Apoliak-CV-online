@@ -50,14 +50,14 @@ window.PROJECTS_DATA = {
       img: "projekty-nahlady/apoliak-online.webp",
       group: "web", year: 2026, lang: "HTML", featured: true,
       short: {
-        sk: "Môj web na tvorbu stránok pre malé podniky, so 44 preklikateľnými ukážkami a v 7 jazykoch.",
-        en: "My site for building websites for small businesses, with 44 clickable demos and in 7 languages."
+        sk: "Môj web na tvorbu stránok pre malé podniky, so 63 preklikateľnými ukážkami a v 9 jazykoch.",
+        en: "My site for building websites for small businesses, with 63 clickable demos and in 9 languages."
       },
       desc: {
-        sk: "Statická prezentácia služby a zároveň dôkaz práce: okrem samotného webu obsahuje galériu 44 hotových ukážkových stránok, ktoré si klient môže preklikať ešte pred objednávkou, a celý je v siedmich jazykoch. Je to čisté HTML, CSS a vanilla JavaScript — bez frameworku, bez build stepu, bežiace na vlastnej doméne.",
-        en: "A static service presentation that doubles as proof of work: besides the site itself it holds a gallery of 44 finished demo pages a client can click through before ordering, all in seven languages. It is plain HTML, CSS and vanilla JavaScript — no framework, no build step, running on its own domain."
+        sk: "Statická prezentácia služby a zároveň dôkaz práce: okrem samotného webu obsahuje galériu 63 hotových ukážkových stránok, ktoré si klient môže preklikať ešte pred objednávkou, a celý je v deviatich jazykoch. Je to čisté HTML, CSS a vanilla JavaScript — bez frameworku, bez build stepu, bežiace na vlastnej doméne.",
+        en: "A static service presentation that doubles as proof of work: besides the site itself it holds a gallery of 63 finished demo pages a client can click through before ordering, all in nine languages. It is plain HTML, CSS and vanilla JavaScript — no framework, no build step, running on its own domain."
       },
-      tags: ["HTML", "CSS", "JavaScript", "44 ukážok", "7 jazykov", "Vlastná doména"]
+      tags: ["HTML", "CSS", "JavaScript", "63 ukážok", "9 jazykov", "Vlastná doména"]
     },
     {
       name: "Apoliak CV online",
@@ -66,14 +66,14 @@ window.PROJECTS_DATA = {
       img: "projekty-nahlady/cv-online.webp",
       group: "web", year: 2026, lang: "HTML",
       short: {
-        sk: "Toto portfólio — dvojjazyčné online CV, ktoré si viem vytlačiť do PDF v rovnakom dizajne.",
-        en: "This portfolio — a bilingual online CV that prints to PDF in the same design."
+        sk: "Toto portfólio — online CV v 21 jazykoch, ktoré si viem vytlačiť do PDF v rovnakom dizajne.",
+        en: "This portfolio — an online CV in 21 languages that prints to PDF in the same design."
       },
       desc: {
-        sk: "Celý obsah životopisu žije v jedinom objekte v content.js, stránka sa z neho poskladá za behu. Prepínanie SK/EN nepotrebuje reload, SEO metadáta aj JSON-LD sa generujú v JavaScripte a tlačový štýl zmení stránku na hotové PDF bez toho, aby z nej spravil holý text.",
-        en: "The entire CV content lives in a single object in content.js and the page assembles itself from it at runtime. Switching SK/EN needs no reload, the SEO metadata and JSON-LD are generated in JavaScript, and the print stylesheet turns the page into a finished PDF without reducing it to plain text."
+        sk: "Celý obsah životopisu žije v jedinom objekte v content.js, stránka sa z neho poskladá za behu. Prepínanie medzi 21 jazykmi nepotrebuje reload, jazyk sa pri prvej návšteve vyberie sám podľa krajiny, SEO metadáta aj JSON-LD sa generujú v JavaScripte a tlačový štýl zmení stránku na hotové PDF bez toho, aby z nej spravil holý text.",
+        en: "The entire CV content lives in a single object in content.js and the page assembles itself from it at runtime. Switching between 21 languages needs no reload, the language is picked automatically by country on the first visit, the SEO metadata and JSON-LD are generated in JavaScript, and the print stylesheet turns the page into a finished PDF without reducing it to plain text."
       },
-      tags: ["HTML", "CSS", "JavaScript", "SK/EN", "Tlač do PDF", "Open Source"]
+      tags: ["HTML", "CSS", "JavaScript", "21 jazykov", "Tlač do PDF", "Open Source"]
     },
     {
       name: "AI učenie",

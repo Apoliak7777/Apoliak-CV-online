@@ -37,6 +37,19 @@
       window.addEventListener('pagereveal', quiet);
     })();
   </script>
+  <!-- jazyky: zoznam, automatický výber (časové pásmo a prehliadač) a preklady z jazyky/<kód>.json -->
+  <script src="jazyky.js"></script>
+  <script>
+    (function () {
+      var d = window.I18N ? I18N.detect() : { code: 'sk' };
+      window.__LANG = d.code;
+      document.documentElement.lang = d.code;
+      if (d.code !== 'sk') {
+        document.documentElement.classList.add('i18n-wait');
+        setTimeout(function () { document.documentElement.classList.remove('i18n-wait'); }, 3000);
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -53,10 +66,8 @@
           <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
         </button>
-        <div class="lang" role="group" aria-label="Jazyk / Language">
-          <button id="btn-sk" class="active" onclick="setLang('sk')">SK</button>
-          <button id="btn-en" onclick="setLang('en')">EN</button>
-        </div>
+        <!-- výber jazyka (glóbus + zoznam) dopĺňa jazyky.js -->
+        <div class="lang" id="lang-pick"></div>
       </div>
     </div>
   </header>
@@ -73,11 +84,11 @@
     var lang = 'sk';
     var filter = 'all';
     var toastTimer, io;
+    var langPicker = null;   // výber jazyka v hlavičke (jazyky.js)
 
-    function t(v, l) {
-      if (v && typeof v === 'object' && !Array.isArray(v)) return v[l] != null ? v[l] : (v.sk != null ? v.sk : (v.en != null ? v.en : ''));
-      return v != null ? v : '';
-    }
+    // preklady rieši jazyky.js: { sk, en } priamo, ostatné jazyky zo súboru, inak angličtina
+    function t(v, l) { return I18N.t(v, l); }
+    function ui(key, n) { return I18N.ui(key, lang, n); }
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
     function safeUrl(u) {
       u = String(u || '').trim();
@@ -111,10 +122,8 @@
     }
 
     /* slovenské skloňovanie: 1 projekt, 2–4 projekty, 5+ projektov */
-    function plProj(n, l) {
-      if (l === 'sk') return n === 1 ? 'projekt' : (n >= 2 && n <= 4 ? 'projekty' : 'projektov');
-      return n === 1 ? 'project' : 'projects';
-    }
+    var PROJ_WORD = { key: 'projShort', sk: ['projekt', 'projekty', 'projektov'], en: ['project', 'projects'] };
+    function plProj(n, l) { return I18N.plural(n, PROJ_WORD, l); }
 
     function updateSeo() {
       var m = P.meta || {};
@@ -166,9 +175,9 @@
     function renderFilters() {
       var groups = P.groups || [];
       var all = P.projects || [];
-      var s = '<div class="filters rise d4" role="group" aria-label="' + (lang === 'sk' ? 'Filter kategórií' : 'Category filter') + '">';
+      var s = '<div class="filters rise d4" role="group" aria-label="' + ui('categoryFilter') + '">';
       s += '<button type="button" data-filter="all" class="' + (filter === 'all' ? 'is-active' : '') + '">'
-         + (lang === 'sk' ? 'Všetko' : 'All') + '<span class="count">' + all.length + '</span></button>';
+         + ui('all') + '<span class="count">' + all.length + '</span></button>';
       groups.forEach(function (g) {
         var n = all.filter(function (p) { return p.group === g.key; }).length;
         if (!n) return;
@@ -196,13 +205,13 @@
         var gh = /github\.com\/([^\/]+)\/([^\/?#]+)/i.exec(repo);
         if (gh) shot = '<a class="project-shot proj-shot is-code" href="' + esc(repo) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">'
            + '<span class="shot-bar"><i></i><i></i><i></i></span>'
-           + '<span class="shot-img"><span class="code-c">// ' + (lang === 'sk' ? 'zdrojový kód' : 'source code') + '</span>'
+           + '<span class="shot-img"><span class="code-c">// ' + ui('sourceCode') + '</span>'
            + '<span class="code-u">github.com/' + esc(gh[1]) + '/</span>'
            + '<span class="code-n">' + esc(gh[2]) + '</span></span></a>';
       }
       var s = '<article class="proj-card r-item' + (p.featured ? ' featured' : '') + (shot ? ' has-shot' : '') + '">' + shot;
       s += '<div class="proj-head"><span class="proj-name">' + esc(p.name) + '</span>'
-         + (p.featured ? '<span class="proj-badge">' + (lang === 'sk' ? 'Hlavný' : 'Featured') + '</span>' : '')
+         + (p.featured ? '<span class="proj-badge">' + ui('featured') + '</span>' : '')
          + '</div>';
       if (meta.length) s += '<div class="proj-meta">' + meta.join('<span class="dot-sep">·</span>') + '</div>';
       if (t(p.short, lang)) s += '<p class="proj-short">' + esc(t(p.short, lang)) + '</p>';
@@ -211,7 +220,7 @@
       s += '<div class="proj-links">';
       if (repo) s += '<a href="' + esc(repo) + '" target="_blank" rel="noopener">GitHub &#8599;</a>';
       if (live) s += '<a class="is-live" href="' + esc(live) + '" target="_blank" rel="noopener">'
-                   + (lang === 'sk' ? 'Živá stránka' : 'Live site') + ' &#8599;</a>';
+                   + ui('liveSite') + ' &#8599;</a>';
       s += '</div></article>';
       return s;
     }
@@ -230,7 +239,7 @@
       html += '</header>';
 
       if (!list.length) {
-        html += '<div class="proj-empty">' + (lang === 'sk' ? 'V tejto kategórii zatiaľ nič nie je.' : 'Nothing in this category yet.') + '</div>';
+        html += '<div class="proj-empty">' + ui('emptyCat') + '</div>';
       } else if (filter === 'all') {
         // pri "Všetko" držíme projekty zoskupené podľa kategórií
         var num = 0;
@@ -258,13 +267,18 @@
             + (P.projects || []).length + ' ' + plProj((P.projects || []).length, lang) + '</span>';
       html += '<span style="display:inline-flex;gap:18px;align-items:center">';
       html += '<a href="' + esc(safeUrl(m.profileUrl || '')) + '" target="_blank" rel="noopener">github.com/Apoliak7777 &#8599;</a>';
-      html += '<button class="to-top" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">' + (lang === 'sk' ? 'hore' : 'top') + ' &#8593;</button>';
+      html += '<button class="to-top" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">' + ui('top') + ' &#8593;</button>';
       html += '</span></footer>';
 
       document.getElementById('app').innerHTML = html;
       document.documentElement.lang = lang;
-      document.getElementById('btn-sk').classList.toggle('active', lang === 'sk');
-      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      var skip = document.querySelector('.skip');
+      if (skip) skip.textContent = ui('skip');
+      var fab = document.getElementById('fab-top');
+      if (fab) { fab.setAttribute('aria-label', ui('backTop')); fab.title = ui('backTop'); }
+      var thb = document.getElementById('btn-theme');
+      if (thb) { thb.setAttribute('aria-label', ui('theme')); thb.title = ui('theme'); }
+      if (langPicker) langPicker.refresh();
 
       observeReveals();
       bindInteractions();
@@ -331,23 +345,33 @@
       vt.finished.then(function () { root.classList.remove('theme-vt'); }, function () { root.classList.remove('theme-vt'); });
     }
 
-    function setLang(l) {
-      lang = (l === 'en') ? 'en' : 'sk';
-      try { localStorage.setItem('cv_lang', lang); sessionStorage.setItem('cv_lang', lang); } catch (e) {}
-      render();
+    // prepne jazyk; iný než sk/en sa najprv načíta z jazyky/<kód>.json. auto = vybraný automaticky (neukladá sa)
+    function setLang(l, auto) {
+      if (!I18N.supported(l)) l = 'en';
+      I18N.load(l, function (ok) {
+        if (!ok) l = 'en';
+        lang = l;
+        if (!auto) I18N.save(l);
+        render();
+        document.documentElement.classList.remove('i18n-wait');
+      });
     }
 
     (function start() {
       try {
-        var saved = null;
-        try { saved = sessionStorage.getItem('cv_lang') || localStorage.getItem('cv_lang'); } catch (e) {}
-        if (saved === 'en' || saved === 'sk') lang = saved;
+        // jazyk vybraný v <head> (odkaz ?lang, uložená voľba, časové pásmo, prehliadač); sk a en sú hneď k dispozícii
+        var want = window.__LANG || 'sk';
+        lang = I18N.isLoaded(want) ? want : 'sk';
+        langPicker = I18N.mountPicker(document.getElementById('lang-pick'), function () { return lang; }, function (c) { setLang(c); });
         try {
           var f = sessionStorage.getItem('proj_filter');
           if (f && (f === 'all' || (P.groups || []).some(function (g) { return g.key === f; }))) filter = f;
         } catch (e) {}
         render();
+        if (want !== lang) setLang(want, true);
+        else document.documentElement.classList.remove('i18n-wait');
       } catch (err) {
+        document.documentElement.classList.remove('i18n-wait');
         document.getElementById('app').innerHTML =
           '<div style="padding:80px 0;color:#ff9d54;font:15px/1.6 monospace">Chyba pri načítaní projektov: '
           + esc(err && err.message ? err.message : String(err)) + '</div>';
