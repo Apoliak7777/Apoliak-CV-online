@@ -207,15 +207,8 @@ window.CV_DATA = {
     }
   ],
 
+  /* len vlastné projekty — jednorazová zákazka wireadvise (2025) je len v skúsenostiach (Alex 5. 12. 2026) */
   projects: [
-    {
-      featured: true,
-      title: { sk: "wireadvise.net — firemný web (USA)", en: "wireadvise.net — Business Website (USA)" },
-      desc: { sk: "Kompletný vývoj a nasadenie responzívnej webovej stránky pre americkú spoločnosť wireadvise. Frontend, optimalizácia rýchlosti, technická údržba a priebežné aktualizácie.", en: "Full development and deployment of a responsive website for US company wireadvise. Frontend, performance optimization, technical maintenance and ongoing updates." },
-      url: "https://www.wireadvise.net/",
-      img: "projekty-nahlady/wireadvise.webp",
-      tags: ["HTML", "CSS", "Responsive", "Client Project", "Live"]
-    },
     {
       /* tímový projekt z hackathonu; náhľad je záber z verejného traileru (release trailer-30s, 8,6 s) */
       title: { sk: "OUT OF REACH — hra z hackathonu NASA Space Apps", en: "OUT OF REACH — a game from the NASA Space Apps hackathon" },
