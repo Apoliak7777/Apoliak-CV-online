@@ -142,6 +142,23 @@ window.PROJECTS_DATA = {
 
     /* ----------------------------------------------------------------- fun */
     {
+      /* tímový projekt z hackathonu NASA Space Apps 2026; repo je na účte spoluhráča (alex-slovakia),
+         náhľad je záber z verejného traileru (release trailer-30s, 8,6 s) */
+      name: "OUT OF REACH",
+      repo: "https://github.com/alex-slovakia/out-of-reach",
+      img: "projekty-nahlady/out-of-reach.webp",
+      group: "fun", year: 2026, lang: "C#",
+      short: {
+        sk: "Tímová hra o prežití vo vesmíre z hackathonu NASA Space Apps Challenge 2026.",
+        en: "A team space-survival game from the NASA Space Apps Challenge 2026 hackathon."
+      },
+      desc: {
+        sk: "Hra pre Windows v Unity. Najprv si navrhneš misiu na Mars – náklad, kyslík, vodu, jedlo a energiu – a potom ju 30 dní prežívaš. Spotrebu, vzduch v kabíne aj oneskorenie spojenia so Zemou počíta z dát NASA (JPL Horizons, BVAD). Robili sme ju dvaja ako tím Polish Alex Goats; moja časť je simulácia misie a zásob, pohyb aj v beztiaži, výstup do vesmíru na lane, kapitoly prežitia a automatické testy, programované s Claude Code. Repozitár je na účte spoluhráča a hra sa dá stiahnuť z jeho vydaní na GitHube.",
+        en: "A Windows game made in Unity. First you design a mission to Mars – cargo, oxygen, water, food and power – and then you survive it for 30 days. Consumption, cabin air and the signal delay to Earth are calculated from NASA data (JPL Horizons, BVAD). Two of us made it as team Polish Alex Goats; my part is the mission and supply simulation, movement including zero gravity, the tethered spacewalk, survival chapters and automated tests, built with Claude Code. The repository lives on my teammate's account and the game can be downloaded from its GitHub releases."
+      },
+      tags: ["Unity", "C#", "NASA dáta", "Hackathon", "Tímový projekt"]
+    },
+    {
       name: "Vianočný odpočet",
       repo: "https://github.com/Apoliak7777/Christmas-timer",
       live: "https://apoliak7777.github.io/Christmas-timer/",

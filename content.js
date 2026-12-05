@@ -29,7 +29,7 @@ window.CV_DATA = {
     headline: { sk: "Som Alex. Robím [weby, AI a programy] pre malé firmy.", en: "I'm Alex. I build [websites, AI and software] for small businesses." },
     status: { sk: "podnikám a beriem nové zákazky", en: "running my own business, open to new projects" },
     role: { sk: "Študent elektrotechniky • Web, AI & Odoo", en: "Electrical Engineering Student • Web, AI & Odoo" },
-    bio: { sk: "Študujem elektrotechniku a popri škole podnikám pod značkou Apoliak. Robím weby na mieru pre malé firmy, učím firmy pracovať s AI, píšem programy na prácu, ktorú ľudia robia stále dookola, a vyvíjam osobného AI asistenta Jarvis. Vo firme 4B2B advisory mám na starosti administratívu, Odoo a IT. Rád tvorím webové projekty a testujem nové AI modely.", en: "I study electrical engineering and run my own business under the Apoliak brand alongside school. I build custom websites for small businesses, teach companies to work with AI, write programs for the work people keep repeating and develop Jarvis, a personal AI assistant. At 4B2B advisory I look after administration, Odoo and IT. I enjoy building web projects and testing new AI models." }
+    bio: { sk: "Študujem elektrotechniku a popri škole podnikám pod značkou Apoliak. Robím weby na mieru pre malé firmy, učím firmy pracovať s AI, píšem programy na prácu, ktorú ľudia robia stále dookola, a vyvíjam osobného AI asistenta Jarvis. Vo firmách 4B2B advisory a Implemento mám na starosti administratívu, Odoo a IT. Rád tvorím webové projekty a testujem nové AI modely.", en: "I study electrical engineering and run my own business under the Apoliak brand alongside school. I build custom websites for small businesses, teach companies to work with AI, write programs for the work people keep repeating and develop Jarvis, a personal AI assistant. At 4B2B advisory and Implemento I look after administration, Odoo and IT. I enjoy building web projects and testing new AI models." }
   },
 
   links: [
@@ -56,7 +56,7 @@ window.CV_DATA = {
                     journeyLead: { sk: "Práca, škola a certifikáty rok po roku.", en: "Work, school and certificates, year by year." } },
     projects:     { show: true, label: { sk: "Vlastné projekty", en: "Own projects" },
                     /* odkaz pod sekciou na podstránku so všetkými projektami */
-                    more: { url: "projekty.html", count: 8,
+                    more: { url: "projekty.html", count: 9,
                             label: { sk: "Pozrieť všetky projekty", en: "See all projects" } } },
     skills:       { show: true, label: { sk: "Schopnosti", en: "Skills" } },
     education:    { show: true, label: { sk: "Vzdelanie", en: "Education" } },
@@ -79,8 +79,8 @@ window.CV_DATA = {
       current: true, year: 2026,
       when: { sk: "2026 — teraz", en: "2026 — present" },
       title: { sk: "Administratíva, Odoo a IT", en: "Administration, Odoo & IT" },
-      company: { sk: "4B2B advisory s. r. o., Bratislava", en: "4B2B advisory s. r. o., Bratislava" },
-      desc: { sk: "Administratívna agenda firmy, práca v ERP systéme Odoo a IT úlohy.", en: "Company administration, work in the Odoo ERP system and IT tasks." }
+      company: { sk: "4B2B advisory s. r. o. a IMPLEMENTO s. r. o., Bratislava", en: "4B2B advisory s. r. o. and IMPLEMENTO s. r. o., Bratislava" },
+      desc: { sk: "Dve firmy s tým istým majiteľom. Administratívna agenda, práca v ERP systéme Odoo vrátane demo inštancií pre klientov a IT úlohy.", en: "Two companies with the same owner. Administration, work in the Odoo ERP system including demo instances for clients, and IT tasks." }
     },
     {
       year: 2026,
@@ -215,6 +215,14 @@ window.CV_DATA = {
       url: "https://www.wireadvise.net/",
       img: "projekty-nahlady/wireadvise.webp",
       tags: ["HTML", "CSS", "Responsive", "Client Project", "Live"]
+    },
+    {
+      /* tímový projekt z hackathonu; náhľad je záber z verejného traileru (release trailer-30s, 8,6 s) */
+      title: { sk: "OUT OF REACH — hra z hackathonu NASA Space Apps", en: "OUT OF REACH — a game from the NASA Space Apps hackathon" },
+      desc: { sk: "Tímová hra o prežití vo vesmíre v Unity a C#: misiu na Mars si navrhneš a potom ju 30 dní prežívaš, s výpočtami podľa dát NASA. Moja časť je simulácia misie, pohyb v beztiaži a testy.", en: "A team space-survival game in Unity and C#: you design a mission to Mars and then survive it for 30 days, with calculations based on NASA data. My part is the mission simulation, zero-gravity movement and tests." },
+      url: "https://github.com/alex-slovakia/out-of-reach",
+      img: "projekty-nahlady/out-of-reach.webp",
+      tags: ["Unity", "C#", "NASA dáta", "Hackathon"]
     },
     {
       title: { sk: "Vianočný odpočet", en: "Christmas Countdown" },
