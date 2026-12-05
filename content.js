@@ -261,9 +261,11 @@ window.CV_DATA = {
 
   skills: [
     { name: { sk: "Web Development", en: "Web Development" }, detail: { sk: "HTML5, CSS3, JavaScript, responzívny dizajn, weby na vlastných doménach", en: "HTML5, CSS3, JavaScript, responsive design, sites on my own domains" } },
-    { name: { sk: "Programovanie", en: "Programming" }, detail: { sk: "JavaScript a Python (certifikáty Cisco), základy z kurzu IT Step Academy", en: "JavaScript and Python (Cisco certificates), fundamentals from the IT Step Academy course" } },
+    { name: { sk: "Programovanie", en: "Programming" }, detail: { sk: "JavaScript a Python (certifikáty Cisco vrátane Python Essentials 2 a Data Science Essentials), základy z kurzu IT Step Academy", en: "JavaScript and Python (Cisco certificates including Python Essentials 2 and Data Science Essentials), fundamentals from the IT Step Academy course" } },
     { name: { sk: "Umelá inteligencia", en: "Artificial Intelligence" }, detail: { sk: "ChatGPT a Claude v praxi, prompt engineering, AI asistenti a automatizácie, 20 certifikátov od Anthropicu", en: "ChatGPT and Claude in practice, prompt engineering, AI assistants and automation, 20 certificates from Anthropic" } },
     { name: { sk: "Odoo ERP", en: "Odoo ERP" }, detail: { sk: "Nastavenie aplikácií, demo inštancie pre klientov, import dát a PDF šablóny", en: "App configuration, demo instances for clients, data import and PDF templates" } },
+    { name: { sk: "Siete a kyberbezpečnosť", en: "Networking & Cybersecurity" }, detail: { sk: "Základy sietí a Cisco Packet Tracer, etický hacking, zabezpečenie koncových zariadení, bezpečnosť na internete (certifikáty Cisco)", en: "Networking basics and Cisco Packet Tracer, ethical hacking, endpoint security, online safety (Cisco certificates)" } },
+    { name: { sk: "Hardvér a IT podpora", en: "Hardware & IT Support" }, detail: { sk: "Hardvér počítačov a mobilov, operačné systémy, IT podpora a riešenie problémov používateľov (certifikáty Cisco)", en: "Computer and mobile hardware, operating systems, IT support and user troubleshooting (Cisco certificates)" } },
     { name: { sk: "Technické nástroje", en: "Technical Tools" }, detail: { sk: "Git a GitHub, Linux, Microsoft Office (Word, Excel, PowerPoint)", en: "Git and GitHub, Linux, Microsoft Office suite (Word, Excel, PowerPoint)" } },
     { name: { sk: "Jazyky", en: "Languages" }, detail: { sk: "Slovenčina (C2 – rodný), Angličtina (B1 – mierne pokročilý)", en: "Slovak (C2 – native), English (B1 – intermediate)" } }
   ],
@@ -290,7 +292,39 @@ window.CV_DATA = {
      img = originál certifikátu (otvorí sa vo veľkom), náhľad je certifikaty/nahlady/<názov>.webp,
      w/h = rozmery náhľadu, url = overovací odkaz vydavateľa (tlačidlo „Overiť certifikát"). */
   certificates: [
-    { issuer: "NASA Space Apps Challenge", when: { sk: "November 2026", en: "November 2026" }, title: "Galactic Problem Solver", img: "certifikaty/nasa-space-apps-2026.jpg", w: 560, h: 433 },
+    { issuer: "NASA Space Apps Challenge", when: { sk: "November 2026", en: "November 2026" }, title: "Galactic Problem Solver", img: "certifikaty/nasa-space-apps-2026.jpg", w: 560, h: 433,
+      /* projekt z hackathonu: po otvorení certifikátu sa vedľa neho ukáže popis, odkazy a ukážka kódu.
+         Kód je kópia súborov z GitHubu vo verzii odovzdanej na súťaž (projekty-kod/out-of-reach.json, vyrába ju
+         _nastroje/projekt_kod.py), takže web nič nenačítava z cudzích serverov. Cesty vo files = FILES v skripte. */
+      project: {
+        kicker: { sk: "Projekt z hackathonu", en: "Hackathon project" },
+        name: "OUT OF REACH",
+        lead: { sk: "Hra o prežití vo vesmíre pre Windows. Najprv si navrhneš vlastnú misiu na Mars – náklad, kyslík, vodu, jedlo a energiu – a potom ju musíš 30 dní prežiť. Spotrebu, vzduch v kabíne aj oneskorenie spojenia so Zemou počíta zo skutočných dát NASA.",
+                en: "A space-survival game for Windows. First you design your own mission to Mars – cargo, oxygen, water, food and power – and then you have to survive it for 30 days. Consumption, cabin air and the signal delay to Earth are calculated from real NASA data." },
+        facts: [
+          { k: { sk: "Súťaž", en: "Event" }, v: { sk: "NASA Space Apps Challenge, 14. – 15. 11. 2026, výzva Space Mission Design Game", en: "NASA Space Apps Challenge, 14–15 Nov 2026, challenge Space Mission Design Game" } },
+          { k: { sk: "Tím", en: "Team" }, v: { sk: "Polish Alex Goats, 2 ľudia", en: "Polish Alex Goats, 2 people" } },
+          { k: { sk: "Moja časť", en: "My part" }, v: { sk: "simulácia misie a zásob, pohyb aj v beztiaži, výstup do vesmíru na lane, kapitoly prežitia a automatické testy – programované s Claude Code", en: "mission and supply simulation, movement including zero gravity, the tethered spacewalk, survival chapters and automated tests – built with Claude Code" } },
+          { k: { sk: "Technológie", en: "Tech" }, v: { sk: "Unity 6.3, C#, 544 + 178 automatických testov", en: "Unity 6.3, C#, 544 + 178 automated tests" } },
+          { k: { sk: "Dáta NASA", en: "NASA data" }, v: { sk: "JPL Horizons (vzdialenosť Zem – Mars, oneskorenie spojenia), BVAD (kyslík, voda, jedlo), EPIC, GIBS, sieť DSN", en: "JPL Horizons (Earth–Mars distance, signal delay), BVAD (oxygen, water, food), EPIC, GIBS, the DSN" } }
+        ],
+        links: [
+          { label: { sk: "Kód na GitHube", en: "Code on GitHub" }, url: "https://github.com/alex-slovakia/out-of-reach" },
+          { label: { sk: "Hra pre Windows", en: "Game for Windows" }, url: "https://github.com/alex-slovakia/out-of-reach/releases/tag/spaceapps-2026-final" },
+          { label: { sk: "Trailer (30 s)", en: "Trailer (30 s)" }, url: "https://github.com/alex-slovakia/out-of-reach/releases/tag/trailer-30s" },
+          { label: { sk: "Projekt na Space Apps", en: "Project on Space Apps" }, url: "https://www.spaceappschallenge.org/2026/find-a-team/polish-alex-goats/" }
+        ],
+        codeTitle: { sk: "Ukážka môjho kódu", en: "A look at my code" },
+        codeNote: { sk: "5 z 374 súborov C#, verzia odovzdaná na súťaž", en: "5 of 374 C# files, as submitted" },
+        code: "projekty-kod/out-of-reach.json",
+        files: [
+          { path: "Assets/_OutOfReach/Scripts/Simulation/SignalDelay.cs", label: { sk: "Oneskorenie spojenia", en: "Signal delay" } },
+          { path: "Assets/_OutOfReach/Scripts/Simulation/CrewMetabolicAssumptions.cs", label: { sk: "Spotreba posádky", en: "Crew consumption" } },
+          { path: "Assets/_OutOfReach/Scripts/Simulation/CabinAtmosphere.cs", label: { sk: "Vzduch v kabíne", en: "Cabin air" } },
+          { path: "Assets/_OutOfReach/Scripts/Simulation/EarthMarsReference.cs", label: { sk: "Vzdialenosť Zem – Mars", en: "Earth–Mars distance" } },
+          { path: "Assets/_OutOfReach/Scripts/Player/TetheredRoute.cs", label: { sk: "Lano pri výstupe", en: "Tethered spacewalk" } }
+        ]
+      } },
 
     { issuer: "Anthropic", when: { sk: "Máj 2026", en: "May 2026" }, title: "Claude 101", img: "certifikaty/claude-101.jpg", w: 560, h: 424, url: "https://verify.skilljar.com/c/uq8homniz6fr" },
     { issuer: "Anthropic", when: { sk: "Máj 2026", en: "May 2026" }, title: "Claude Code 101", img: "certifikaty/claude-code-101.jpg", w: 560, h: 417 },

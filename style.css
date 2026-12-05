@@ -457,6 +457,67 @@ html.lb-lock, html.lb-lock body { overflow: hidden; }
 .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
 
+/* projekt pri certifikáte (hackathon NASA): certifikát vľavo, popis a ukážka kódu vpravo;
+   na užšej obrazovke pod sebou a celé okno sa posúva */
+.lb.has-proj .lb-stage { display: grid; grid-template-columns: minmax(0, 540px) minmax(0, 680px); justify-content: center; align-items: center; gap: 30px; }
+.lb.has-proj .lb-fig { min-width: 0; }
+.lb.has-proj .lb-img { max-width: 100%; max-height: calc(100vh - 210px); max-height: calc(100dvh - 210px); }
+.lb-proj[hidden] { display: none; }
+.lb-proj {
+  min-width: 0; max-height: 100%; overflow: auto; overscroll-behavior: contain; text-align: left; color: var(--ink-text);
+  background: rgba(23,26,22,.94); border: 1px solid #2f342e; border-radius: 14px; padding: 22px 22px 20px;
+  box-shadow: 0 40px 90px -40px rgba(0,0,0,.9);
+}
+.lbp-kicker { margin: 0 0 6px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.lbp-name { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+.lbp-lead { margin: 10px 0 0; font-size: 14.5px; line-height: 1.55; color: #d4d9cf; }
+.lbp-facts { margin: 16px 0 0; }
+.lbp-facts > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid #2b2f2a; }
+.lbp-facts dt { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-dim); padding-top: 2px; }
+.lbp-facts dd { margin: 0; font-size: 13.5px; line-height: 1.45; }
+.lbp-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.lbp-links a { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-decoration: none; color: var(--ink-text); border: 1px solid #3a3f39; border-radius: 7px; padding: 6px 11px; transition: border-color .18s var(--ease), color .18s var(--ease); }
+.lbp-links a:first-child { color: #121412; background: var(--accent); border-color: var(--accent); }
+.lbp-links a:hover { border-color: var(--accent); }
+.lbp-links a:first-child:hover { filter: brightness(1.05); }
+.lbp-code { margin-top: 18px; padding-top: 16px; border-top: 1px solid #2b2f2a; }
+.lbp-code-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+.lbp-code-head h3 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.lbp-code-head span { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-dim); }
+.lbp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.lbp-tabs button { font: 500 12px/1.2 var(--font-sans); color: var(--ink-mid); background: transparent; border: 1px solid #343933; border-radius: 999px; padding: 6px 11px; cursor: pointer; transition: border-color .18s var(--ease), color .18s var(--ease), background-color .18s var(--ease); }
+.lbp-tabs button:hover { color: var(--ink-text); border-color: #555b53; }
+.lbp-tabs button[aria-selected="true"] { color: #121412; background: var(--ink-text); border-color: var(--ink-text); }
+.lbp-file { margin-top: 10px; border: 1px solid #2b2f2a; border-radius: 10px; overflow: hidden; background: #0e100e; }
+.lbp-file-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: 1px solid #222621; font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-dim); }
+.lbp-path { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lbp-file-head a { color: var(--ink-mid); text-decoration: none; white-space: nowrap; }
+.lbp-file-head a:hover { color: var(--accent); }
+.lbp-wait { margin: 0; padding: 18px 14px; font-size: 13px; color: var(--ink-dim); }
+.lbp-pre { margin: 0; display: grid; grid-template-columns: max-content max-content; max-height: 400px; overflow: auto; overscroll-behavior: contain; font: 12px/1.62 var(--font-mono); tab-size: 4; -moz-tab-size: 4; }
+.lbp-ln { position: sticky; left: 0; z-index: 1; padding: 10px 10px 12px 12px; text-align: right; white-space: pre; color: #4f564d; background: #0e100e; border-right: 1px solid #1d211c; -webkit-user-select: none; user-select: none; }
+.lbp-pre code { padding: 10px 16px 12px 14px; white-space: pre; color: #dde2d8; font: inherit; }
+.tk-c { color: #858d82; }
+.tk-s { color: #c4e27a; }
+.tk-n { color: #ff9d54; }
+.tk-k { color: #7cc5ff; }
+.tk-t { color: #ecdfae; }
+.lbp-links a:focus-visible, .lbp-tabs button:focus-visible, .lbp-pre:focus-visible, .lbp-file-head a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 1023px) {
+  .lb.has-proj .lb-stage { display: block; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 32px; }
+  .lb.has-proj .lb-fig { max-height: none; margin: 0 auto; }
+  .lb.has-proj .lb-img { max-height: 58vh; max-height: 58dvh; }
+  .lb-proj { max-width: 760px; max-height: none; overflow: visible; margin: 22px auto 0; }
+}
+@media (max-width: 700px) {
+  .lb.has-proj .lb-stage { padding: 62px 12px 88px; }
+  .lb.has-proj .lb-img { max-height: 46vh; max-height: 46dvh; }
+  .lb-proj { padding: 18px 16px 16px; border-radius: 12px; }
+  .lbp-name { font-size: 26px; }
+  .lbp-facts > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .lbp-pre { max-height: 360px; font-size: 11.5px; }
+}
+
 /* =========================================================================
    KONTAKT — tmavý pás na konci, v ňom aj pätička
    ========================================================================= */
