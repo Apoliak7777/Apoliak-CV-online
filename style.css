@@ -737,6 +737,11 @@ main.wrap > section > .sec-head { margin-bottom: 26px; }
    TLAČ / uloženie do PDF (tlačidlo Stiahnuť CV) — vždy svetlá, ako životopis
    ========================================================================= */
 @page { margin: 14mm 13mm; }
+/* vlastné okraje strany: Chrome potom do PDF netlačí svoj dátum, titulok ani adresu stránky, len číslo strany */
+@page {
+  @top-right { content: ""; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt 'IBM Plex Mono', ui-monospace, monospace; color: #8a8f8a; }
+}
 @media print {
   :root, :root[data-theme="dark"] {
     --bg: #ffffff !important; --bg-2: #f4f5f2 !important; --surface: #ffffff !important; --surface-2: #ffffff !important;
@@ -763,9 +768,10 @@ main.wrap > section > .sec-head { margin-bottom: 26px; }
   .hero-facts { display: none; }
   .about { display: block; padding: 4px 0 0; }
   .about .kicker { display: none; }
-  .bio-rest { font-size: 10.5pt; line-height: 1.5; letter-spacing: 0; color: var(--text-mid); max-width: none; }
-  section.sec { padding-top: 16px; }
-  .sec-head { border-top-width: 1px; padding-top: 8px; break-after: avoid; page-break-after: avoid; }
+  .bio-rest { font-size: 10.5pt; line-height: 1.42; letter-spacing: 0; color: var(--text-mid); max-width: none; }
+  section.sec { padding-top: 12px; }
+  /* nadpis nikdy sám na spodku strany: 28 mm rezervy pod nadpisom (padding) vráti záporná dolná medzera späť */
+  .sec-head { border-top-width: 1px; padding-top: 8px; padding-bottom: 28mm; margin-bottom: -28mm; break-after: avoid; page-break-after: avoid; break-inside: avoid; page-break-inside: avoid; }
   .sec-title { font-size: 15pt; letter-spacing: -0.02em; }
   .sec-count, .sec-lead, .sec-num { display: none; }
   .sec-body { margin-top: 8px; }
@@ -775,38 +781,39 @@ main.wrap > section > .sec-head { margin-bottom: 26px; }
   .project.featured .project-title { font-size: 12pt; letter-spacing: -0.01em; }
   .project.featured .project-kind { color: var(--text-dim) !important; margin-top: 2px; font-size: 8pt; }
   .project-badge { display: none; }
-  .project-desc, .project.featured .project-desc { color: var(--text-mid) !important; font-size: 9.5pt; margin-top: 4px; }
+  .project-desc, .project.featured .project-desc { color: var(--text-mid) !important; font-size: 9.5pt; line-height: 1.4; margin-top: 4px; }
   .project-tags { display: none; }
   .groups, .rows.two { columns: 2; column-gap: 22px; margin-top: 0; }
   .group { padding-top: 10px; }
   .group-title { font-size: 9.5pt; padding-bottom: 3px; }
-  .row { display: block; padding: 5px 0; }
+  .row { display: block; padding: 4px 0; }
   .row-title { font-size: 10pt; }
   .row-kind { display: inline; font-size: 8pt; margin-left: 4px; }
-  .row-desc { font-size: 9pt; margin-top: 1px; }
+  .row-desc { font-size: 9pt; line-height: 1.4; margin-top: 1px; }
   .row-tags { display: none; }
-  .sub-head { margin: 12px 0 0; }
+  .sub-head { margin: 12px 0 -28mm; padding-bottom: 28mm; break-inside: avoid; page-break-inside: avoid; }
   .sub-title { font-size: 11pt; }
   .journey { margin-top: 4px; }
-  .year { grid-template-columns: 62px minmax(0, 1fr); gap: 0 12px; padding: 6px 0 2px; }
-  .year-num { position: static; font-size: 15pt; letter-spacing: -0.02em; padding: 4px 0 0; }
+  /* rok ako blok s číslom vľavo: z mriežky by Chrome nadpis Cesta s prvou položkou na ďalšiu stranu nepresunul */
+  .year { display: block; position: relative; padding: 6px 0 2px 74px; }
+  .year-num { position: absolute; left: 0; top: 6px; width: 62px; font-size: 15pt; letter-spacing: -0.02em; padding: 4px 0 0; }
   .year.is-now .year-num span { background: none; padding: 0; margin: 0; }
-  .jr { grid-template-columns: 130px minmax(0, 1fr); gap: 0 12px; padding: 5px 0 6px; }
+  .jr { grid-template-columns: 130px minmax(0, 1fr); gap: 0 12px; padding: 4px 0 5px; }
   .jr-when { font-size: 8pt; padding-top: 2px; }
   .jr-kind { display: none; }
   .jr-title { font-size: 10.5pt; }
   .jr-org { font-size: 9.5pt; margin-top: 0; }
-  .jr-desc { font-size: 9pt; margin-top: 2px; max-width: none; }
+  .jr-desc { font-size: 9pt; line-height: 1.4; margin-top: 2px; max-width: none; }
   .skill-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; margin-top: 4px; }
   .skill { padding: 5px 0; }
   .skill:nth-child(-n+2) { padding-top: 2px; }
   .skill-name { font-size: 10pt; }
-  .skill-detail { font-size: 9pt; margin-top: 0; }
+  .skill-detail { font-size: 9pt; line-height: 1.4; margin-top: 0; }
   .interest-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 14px; margin-top: 2px; }
   .interest { padding: 5px 0 0; }
   .interest-name { font-size: 9.5pt; }
-  .interest-detail { font-size: 8.5pt; margin-top: 0; }
-  .cert-group { padding: 7px 0; }
+  .interest-detail { font-size: 8.5pt; line-height: 1.4; margin-top: 0; }
+  .cert-group { padding: 5px 0; }
   .cert-group-head { margin-bottom: 5px; gap: 8px; }
   .cert-issuer { font-size: 10.5pt; }
   .cert-chips.cert-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px 10px; }

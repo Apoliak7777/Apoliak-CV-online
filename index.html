@@ -1085,7 +1085,13 @@
       document.querySelectorAll('.print-cv').forEach(function (btn) {
         btn.onclick = function () {
           showToast(ui('savePdf'));
-          setTimeout(function () { window.print(); }, 250);
+          setTimeout(function () {
+            // názov uloženého súboru = Alex_Poliak_CV.pdf, po tlači sa vráti pôvodný titulok
+            var titulok = document.title;
+            window.addEventListener('afterprint', function () { document.title = titulok; }, { once: true });
+            document.title = 'Alex_Poliak_CV';
+            window.print();
+          }, 250);
         };
       });
 
