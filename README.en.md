@@ -263,10 +263,7 @@ Before deploying:
 
 ## 📄 License
 
-There is **no LICENSE file** in the repository, and not a single source file carries a licence header. The work is therefore "all rights reserved" by default — nobody is granted any right to use, modify or redistribute it.
-
-> [!NOTE]
-> `content.js` tags this project as `Open Source` and links to a public GitHub repository. If open source is the actual intent, a licence file (e.g. MIT) needs to be added.
+All rights reserved © Apoliak. The code, design, texts and images may not be copied, modified, distributed or otherwise used without prior written permission. The repository is public only to host the website; it is not open source. The full terms are in the [LICENSE](LICENSE) file.
 
 ---
 

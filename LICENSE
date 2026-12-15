@@ -1,0 +1,125 @@
+LICENCIA – VŠETKY PRÁVA VYHRADENÉ
+
+Apoliak7777/Apoliak-CV-online
+Copyright © 2026 Apoliak. Všetky práva vyhradené.
+
+1. Predmet ochrany
+Dielom sa v tejto licencii rozumie všetok obsah tohto repozitára vrátane zdrojového kódu,
+dizajnu, textov, grafiky, obrázkov, dokumentácie a nástrojov. Dielo je chránené autorským
+právom podľa zákona č. 185/2015 Z. z. Autorský zákon v znení neskorších predpisov a podľa
+medzinárodných zmlúv.
+
+2. Žiadna licencia sa neudeľuje
+Zverejnením diela sa nikomu neudeľuje licencia ani iné právo na jeho použitie. Bez
+predchádzajúceho písomného súhlasu nositeľa práv je zakázané dielo alebo ktorúkoľvek jeho
+časť najmä:
+   a) kopírovať, sťahovať alebo inak rozmnožovať,
+   b) upravovať, prekladať, spracúvať alebo z neho vytvárať odvodené diela,
+   c) šíriť, predávať, prenajímať, požičiavať, zverejňovať alebo inak sprístupňovať tretím
+      osobám,
+   d) používať v iných projektoch – vlastných aj pre klientov, komerčných aj nekomerčných,
+   e) odstraňovať alebo meniť označenie autora a toto upozornenie.
+
+3. Vyhradenie čerpania údajov a trénovania umelej inteligencie
+Nositeľ práv podľa § 51c ods. 1 Autorského zákona a čl. 4 ods. 3 smernice (EÚ) 2019/790
+výslovne vyhradzuje použitie diela pri čerpaní údajov (text and data mining), najmä na
+trénovanie, dolaďovanie a vyhodnocovanie modelov umelej inteligencie. Tým nie je obmedzené
+indexovanie zverejnenej webovej stránky vyhľadávačmi a AI asistentmi ani jej zobrazovanie a
+citovanie vo výsledkoch vyhľadávania a v odpovediach s odkazom na zdroj.
+
+4. Čo ostáva dovolené
+Táto licencia neobmedzuje:
+   a) prezeranie zverejnenej webovej stránky v internetovom prehliadači,
+   b) ak je repozitár verejný, jeho prezeranie a vytvorenie forku výlučne v rámci služby
+      GitHub, a to len v rozsahu, ktorý ostatným používateľom priznávajú Podmienky
+      používania GitHubu (GitHub Terms of Service, časť D.5); fork nezakladá žiadne ďalšie
+      právo, najmä nie právo použiť dielo mimo GitHubu,
+   c) použitie, ktoré bez súhlasu autora výslovne dovoľuje zákon,
+   d) práva udelené samostatnou písomnou zmluvou (napríklad objednávateľovi webu) alebo
+      licenčnými podmienkami zakúpeného produktu a práva, ktoré objednávateľovi diela
+      priznáva zákon.
+
+5. Súčasti tretích strán
+Písma, knižnice, fotografie, logá, ochranné známky a iné súčasti tretích strán vrátane
+podkladov dodaných objednávateľom patria ich vlastníkom a riadia sa ich vlastnými
+licenciami. Ak má niektorá časť repozitára vlastné licenčné podmienky (napríklad súbor s
+licenciou v podpriečinku), platia pre ňu tieto podmienky.
+
+6. Bez záruky
+Dielo sa poskytuje „tak, ako je“, bez akejkoľvek záruky. Nositeľ práv nezodpovedá za škodu
+vzniknutú jeho použitím v rozsahu, v akom to právne predpisy dovoľujú.
+
+7. Porušenie
+Neoprávnené použitie diela je zásahom do autorského práva. Nositeľ práv sa môže podľa § 58
+Autorského zákona domáhať najmä zákazu neoprávneného zásahu, odstránenia jeho následkov
+(napríklad zničenia neoprávnene vyhotovených rozmnoženín), náhrady nemajetkovej ujmy,
+náhrady škody a vydania bezdôvodného obohatenia. Porušovanie autorského práva je aj trestným
+činom podľa § 283 Trestného zákona.
+
+8. Rozhodné právo a kontakt
+Táto licencia sa spravuje právnym poriadkom Slovenskej republiky. Ak sa slovenské a anglické
+znenie líšia, rozhoduje slovenské znenie.
+Žiadosti o súhlas: https://apoliak.online
+
+============================================================================================
+
+LICENSE – ALL RIGHTS RESERVED
+
+Apoliak7777/Apoliak-CV-online
+Copyright © 2026 Apoliak. All rights reserved.
+
+1. Subject matter
+In this licence, the "Work" means all contents of this repository, including the source
+code, design, texts, graphics, images, documentation and tools. The Work is protected by
+copyright under the Slovak Copyright Act (Act No. 185/2015 Coll., as amended) and
+international treaties.
+
+2. No licence is granted
+Publishing the Work grants no one a licence or any other right to use it. Without the prior
+written consent of the rightsholder it is prohibited, in particular, to:
+   a) copy, download or otherwise reproduce the Work or any part of it,
+   b) modify, translate, adapt or create derivative works from it,
+   c) distribute, sell, rent, lend, publish or otherwise make it available to third parties,
+   d) use it in other projects – your own or for clients, commercial or non-commercial,
+   e) remove or alter the author attribution or this notice.
+
+3. Reservation of text and data mining and AI training
+Pursuant to Section 51c(1) of the Slovak Copyright Act and Article 4(3) of Directive (EU)
+2019/790, the rightsholder expressly reserves the use of the Work for text and data mining,
+in particular for training, fine-tuning and evaluating artificial intelligence models. This
+does not restrict search engines and AI assistants from indexing the published website or
+from showing and quoting it in search results and answers with a link to the source.
+
+4. What remains permitted
+This licence does not restrict:
+   a) viewing the published website in a web browser,
+   b) if the repository is public, viewing and forking it solely within the GitHub service
+      and only to the extent granted to other users by the GitHub Terms of Service (section
+      D.5); a fork confers no further rights, in particular no right to use the Work outside
+      GitHub,
+   c) uses that the law expressly permits without the author's consent,
+   d) rights granted by a separate written agreement (for example to the client who
+      commissioned a website) or by the licence terms of a purchased product, and rights
+      that the law grants to the person who commissioned the Work.
+
+5. Third-party components
+Fonts, libraries, photographs, logos, trademarks and other third-party components, including
+materials supplied by the client, belong to their respective owners and are governed by
+their own licences. Where a part of the repository has its own licence terms (for example a
+licence file in a subfolder), those terms apply to that part.
+
+6. No warranty
+The Work is provided "as is", without warranty of any kind. To the extent permitted by law,
+the rightsholder is not liable for any damage arising from its use.
+
+7. Infringement
+Unauthorised use of the Work infringes copyright. Under Section 58 of the Slovak Copyright
+Act, the rightsholder may in particular seek a prohibition of the infringement, removal of
+its consequences (for example destruction of unlawfully made copies), compensation for
+non-pecuniary harm, damages and surrender of unjust enrichment. Copyright infringement is
+also a criminal offence under Section 283 of the Slovak Criminal Code.
+
+8. Governing law and contact
+This licence is governed by the laws of the Slovak Republic. If the Slovak and English
+versions differ, the Slovak version prevails.
+Requests for permission: https://apoliak.online

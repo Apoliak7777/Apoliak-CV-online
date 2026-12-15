@@ -263,10 +263,7 @@ Pred nasadením:
 
 ## 📄 Licencia
 
-V repozitári **nie je žiadny LICENSE súbor** a ani jeden zdrojový súbor neobsahuje licenčnú hlavičku. Dielo je preto štandardne „all rights reserved" — nikomu sa neudeľujú práva na použitie, úpravu ani ďalšie šírenie.
-
-> [!NOTE]
-> `content.js` označuje tento projekt tagom `Open Source` a odkazuje na verejný GitHub repozitár. Ak je open source skutočným zámerom, treba doplniť licenčný súbor (napr. MIT).
+Všetky práva vyhradené © Apoliak. Kód, dizajn, texty ani obrázky nie je dovolené kopírovať, upravovať, šíriť ani inak použiť bez predchádzajúceho písomného súhlasu. Repozitár je verejný len kvôli prevádzke webu, nejde o open source. Plné znenie je v súbore [LICENSE](LICENSE).
 
 ---
 
